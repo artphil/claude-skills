@@ -61,7 +61,9 @@ Regras de teste:
 ## 6. Execução
 
 - Um agente por microtask, no modelo do plano, em paralelo quando não houver dependência.
+- Paralelo só com **conjuntos de arquivos disjuntos** (incluindo arquivos de teste). O plano deve garantir isso; se duas microtasks tocam o mesmo arquivo, rodar em sequência.
 - Cada agente recebe **só**: a microtask, os critérios, os testes a escrever, os arquivos relevantes, o modo de execução, as regras gerais abaixo e o arquivo de referência da stack dele.
+- Cada executor devolve, além do diff, um relato curto de testes: o que escreveu, o resultado antes de implementar (falhou por qual motivo) e o resultado final. No modo perguntando, o comando e o resultado esperado.
 - Guardar o ID de cada executor: ele mesmo faz as correções.
 
 ## 7. Validação
@@ -71,7 +73,7 @@ Por importância:
 - **Média:** um Opus revisa em lote, várias microtasks de uma vez.
 - **Baixa:** sem revisão por LLM. Se os testes passam e o diff bate com os critérios, aprova.
 
-O revisor recebe só o **diff, os critérios e os testes**, não o repositório. Confere critérios, regras desta skill e se os testes existem e vieram antes. Responde aprovado ou reprovado, com problemas objetivos.
+O revisor recebe só o **diff, os critérios, os testes e o relato de testes do executor**, não o repositório. Confere critérios, regras desta skill, se os testes existem e se o relato mostra que falharam antes de implementar (a ordem não aparece no diff, então vale o relato). Responde aprovado ou reprovado, com problemas objetivos.
 
 Reprovado: enviar o feedback ao **mesmo executor** (SendMessage) e revalidar. Máximo **2 ciclos**; depois disso, registrar como pendência e seguir, pois o problema costuma estar no plano ou na spec.
 

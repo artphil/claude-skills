@@ -45,18 +45,27 @@ Modo: `identico` (md igual) ou `adaptado` (apresentação diferente no Notion).
 **Tag oculta:** a primeira linha de cada arquivo sincronizado do projeto é:
 
 ```
-<!-- sync-notion v12 2026-11-13 -->
+<!-- sync-notion vN AAAA-MM-DD -->
 ```
 
-(versão inteira e data `AAAA-MM-DD`). Se o arquivo não tiver a tag, adicione como `v1` com a data de hoje. Se o arquivo tiver frontmatter obrigatório na primeira linha, pergunte onde colocar a tag e registre na config.
+(`N` é a versão inteira e a data é de hoje, no formato `AAAA-MM-DD`; exemplo: `v3 2026-01-15`). Se o arquivo não tiver a tag, adicione como `v1` com a data de hoje. Se o arquivo tiver frontmatter obrigatório na primeira linha, pergunte onde colocar a tag e registre na config.
 
 - Antes de propagar qualquer mudança de um arquivo, **incremente a versão e atualize a data** da tag. Só incremente quando houver algo a propagar ou o arquivo for alterado pela skill. Sem mudanças, não mexa na tag.
 - A tag não vai para o Notion: ignore-a na conversão.
 
 **Hashes (guardados na tabela de Páginas):**
 
-- Hash do arquivo do projeto: calculado sobre o conteúdo **sem a linha da tag**, para que a mudança de versão não conte como edição.
-- Hash da página do Notion: calculado sobre o conteúdo lido (markdown normalizado, sem metadados voláteis como data de edição).
+- Nunca calcule hash "de cabeça": use sempre o shell, com `sha256sum` truncado em 12 caracteres.
+- Hash do arquivo do projeto: conteúdo **sem a linha da tag**, para que a mudança de versão não conte como edição.
+
+  ```bash
+  tail -n +2 arquivo.md | sha256sum | cut -c1-12
+  ```
+
+- Hash da página do Notion: grave o conteúdo lido em um arquivo temporário (fora do projeto) já normalizado e aplique o mesmo comando:
+  - só o corpo da página, sem título, propriedades, datas de edição, autores nem IDs de bloco;
+  - quebras de linha `\n`, sem espaços no fim das linhas, sem linhas em branco repetidas e uma única quebra no fim do arquivo;
+  - a mesma conversão para markdown em toda execução (a usada ao comparar com o arquivo do projeto).
 - Ao fim de cada página sincronizada, **releia a página do Notion** e grave os dois hashes atuais.
 
 ## 3. Panorama antes de sincronizar (somente leitura)
