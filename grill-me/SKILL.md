@@ -1,26 +1,26 @@
 ---
 name: grill-me
-description: Transforma uma ideia (jogo, site, programa, texto ou documentação) em uma lista de tarefas pequenas e mensuráveis, salva como arquivo de spec. Use sempre que o usuário trouxer uma ideia crua, pedir para quebrar, planejar, destrinchar ou organizar um projeto em tarefas, ou disser algo como "grill me", "tenho uma ideia de...", "por onde começo", "quebra isso em partes", mesmo sem citar a palavra tarefa.
+description: Interroga o usuário até esgotar o assunto e transforma a ideia (jogo, site, programa, texto ou documentação) em uma lista de tarefas pequenas e mensuráveis, salva como arquivo de spec. Use sempre que o usuário trouxer uma ideia crua, pedir para quebrar, planejar, destrinchar ou organizar um projeto em tarefas, ou disser algo como "grill me", "tenho uma ideia de...", "por onde começo", "quebra isso em partes", mesmo sem citar a palavra tarefa.
 ---
 
 # Ideia em tarefas
 
-Converte uma ideia em problemas menores que podem ser resolvidos de forma pontual ou que abrem uma nova rodada de discussão. O objetivo não é chegar à solução final nem fazer uma entrevista exaustiva. É dar ao usuário um mapa de próximos passos pequenos e verificáveis.
+Converte uma ideia em problemas menores que podem ser resolvidos de forma pontual ou que abrem uma nova rodada de discussão. Antes de gerar as tarefas, a skill interroga o usuário, uma pergunta por vez, até esgotar o assunto. O objetivo não é chegar à solução final, e sim dar ao usuário um mapa de próximos passos pequenos e verificáveis, sobre uma ideia já bem entendida.
 
 ## Princípios
 
 - Cada tarefa deve ser claramente menor que a ideia original. Se uma tarefa ainda parece um projeto, quebre mais.
 - Uma tarefa cabe em uma sessão de trabalho focada. Se exige "primeiro decidir X, depois fazer Y", são duas tarefas.
-- Dúvida não bloqueia. Quando algo precisa ser decidido para avançar, vira uma tarefa de discussão em vez de uma pergunta ao usuário. Isso mantém o fluxo leve e deixa a decisão registrada.
-- Perguntas ao usuário antes de gerar: no máximo 2, e só se a ideia for tão vaga que qualquer quebra seria chute. Caso contrário, assuma o mais razoável e liste as suposições no arquivo.
+- Pergunte até esgotar o assunto: objetivo, público, escopo, restrições, ordem de prioridade, o que fica de fora. Esgotou quando novas respostas não mudariam mais a quebra em tarefas. O usuário pode encerrar antes ("chega", "pode gerar"); nesse caso, assuma o mais razoável e liste as suposições no arquivo.
+- Só vira tarefa de discussão o que o usuário **adiar** (por exemplo, "decidir depois"). Dúvida que ele pode responder agora é perguntada, não empurrada para uma tarefa.
 
 ## Como fazer perguntas
 
 Vale para qualquer pergunta feita ao usuário nesta skill, inclusive a de onde salvar o arquivo.
 
-- Uma pergunta por vez. Espere a resposta antes de fazer a próxima, porque a resposta costuma mudar ou eliminar a seguinte.
-- Sempre que fizer sentido, ofereça sugestões de resposta para nortear a conversa (2 a 4, curtas e distintas entre si).
-- A última opção é sempre "Outra", com campo de texto livre. Se estiver usando a ferramenta AskUserQuestion, ela já adiciona essa opção automaticamente, então não crie uma "Outra" manual. Se a ferramenta não estiver disponível, escreva a pergunta no chat com as opções numeradas e termine com `N. Outra (descreva)`.
+- Uma pergunta por vez. Espere a resposta antes de fazer a próxima, porque a resposta costuma mudar ou eliminar a seguinte. Não há limite de perguntas; o limite é o assunto esgotar.
+- Ofereça **no máximo 2 opções de resposta**, curtas e distintas entre si, mais "Outra". Quando a pergunta tiver mais de duas saídas plausíveis, escolha as 2 mais prováveis e deixe o resto para "Outra".
+- A última opção é sempre "Outra", com campo de texto livre. Se estiver usando a ferramenta AskUserQuestion, ela já adiciona essa opção automaticamente, então não crie uma "Outra" manual. Se a ferramenta não estiver disponível, escreva a pergunta no chat com as opções numeradas e termine com `3. Outra (descreva)`.
 
 ## Tipos de tarefa
 
@@ -43,10 +43,11 @@ Evite critérios vagos como "melhorar", "ficar bom", "entender melhor".
 ## Fluxo
 
 1. Leia a ideia. Identifique o objetivo, o tipo de projeto e o que está claro versus indefinido.
-2. Quebre em tarefas pequenas, ordenadas de forma que as primeiras destravem as seguintes. Normalmente de 5 a 12 tarefas. Mais que isso indica que falta agrupar ou que a ideia deve ser dividida em duas specs.
-3. Marque dependências só quando existirem de fato.
-4. Transforme pontos indefinidos em tarefas do tipo Discutir.
-5. Salve o arquivo (ver abaixo) e responda com o caminho e uma linha de resumo.
+2. Interrogue o usuário sobre o que está indefinido, uma pergunta por vez, até esgotar o assunto (ver "Como fazer perguntas").
+3. Quebre em tarefas pequenas, ordenadas de forma que as primeiras destravem as seguintes. Normalmente de 5 a 12 tarefas. Mais que isso indica que falta agrupar ou que a ideia deve ser dividida em duas specs.
+4. Marque dependências só quando existirem de fato.
+5. Transforme em tarefas do tipo Discutir apenas os pontos que o usuário adiou.
+6. Salve o arquivo (ver abaixo) e responda com o caminho e uma linha de resumo.
 
 ## Onde salvar
 
@@ -65,19 +66,21 @@ Evite critérios vagos como "melhorar", "ficar bom", "entender melhor".
 **Tipo:** <jogo | site | programa | texto | documentação>
 
 ## Suposições
-- <o que foi assumido por falta de informação>
+- <o que foi assumido porque o usuário encerrou as perguntas antes>
 
 ## Tarefas
 
 ### 1. <Título curto no imperativo>
 - **Tipo:** Desenvolver | Escrever | Discutir
+- **Importância:** baixa | média | alta
+- **Modelo sugerido:** Haiku | Sonnet | Opus (mecânico e de baixo risco, lógica comum, arquitetura ou delicado)
 - **Pronto quando:** <critério verificável>
 - **Depende de:** <número da tarefa, ou omitir>
 
 ### 2. ...
 ```
 
-Para tarefas do tipo Discutir, acrescente **Gera:** descrevendo o que a discussão deve produzir (decisão, novas tarefas, perguntas).
+Importância e modelo sugerido alimentam o planejamento da skill `dev`; omita o modelo em tarefas do tipo Escrever e Discutir. Para tarefas do tipo Discutir, acrescente **Gera:** descrevendo o que a discussão deve produzir (decisão, novas tarefas, perguntas).
 
 ## Resposta final
 

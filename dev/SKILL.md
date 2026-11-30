@@ -9,7 +9,7 @@ Desenvolvimento em JavaScript, GDScript (Godot) e Python. Esta skill é autônom
 
 ## 1. Contexto
 
-Sem contexto (projeto, objetivo, spec ou arquivos), perguntar antes de tudo, de forma curta. Com spec, seguir.
+Verificar se existe spec em `.claude/spec/*.md` (gerada pela skill `grill-me`) e, se houver, oferecer usá-la (listar os nomes). A spec traz importância e modelo sugerido por tarefa, que alimentam o planejamento. Sem contexto (projeto, objetivo, spec ou arquivos), perguntar antes de tudo, de forma curta. Com spec, seguir.
 
 ## 2. Modo de execução
 

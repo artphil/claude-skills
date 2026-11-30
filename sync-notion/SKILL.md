@@ -24,20 +24,24 @@ Formato:
 <url ou id>
 
 ## Páginas
-| Arquivo do projeto | Página no Notion (ID/URL) | Modo | Hash projeto | Hash Notion |
-|---|---|---|---|---|
-| README.md | <id> | adaptado | | |
+| Arquivo do projeto | Página no Notion (ID/URL) | Modo | Hash projeto | Hash Notion | Editada em |
+|---|---|---|---|---|---|
+| README.md | <id> | adaptado | | | |
 
-Modo: `identico` (md igual) ou `adaptado` (apresentação diferente no Notion).
+Modo: `identico` (md igual) ou `adaptado` (apresentação diferente no Notion). Editada em: data de última edição da página no Notion, gravada na última sincronização.
 
 ## Regras de transformação
 - (títulos, tabelas, blocos de código, links relativos, imagens, callouts, toggles, o que omitir)
+
+## Profundidade
+3
 
 ## Ignoradas
 - <ID/URL da página do Notion> (motivo opcional)
 ```
 
 - A página raiz é a base da árvore. As páginas mapeadas podem ser a raiz ou **descendentes dela em qualquer nível**. Por isso o mapeamento usa ID/URL, não só o título.
+- **Profundidade** é quantos níveis abaixo da raiz a busca por páginas novas percorre (padrão 3). Páginas mais fundas só entram se estiverem mapeadas na tabela.
 - Página nova é criada sob a raiz, a menos que o usuário indique outra página pai (pergunte na configuração se houver mais de uma área).
 
 ## 2. Tag e hashes
@@ -66,11 +70,13 @@ Modo: `identico` (md igual) ou `adaptado` (apresentação diferente no Notion).
   - só o corpo da página, sem título, propriedades, datas de edição, autores nem IDs de bloco;
   - quebras de linha `\n`, sem espaços no fim das linhas, sem linhas em branco repetidas e uma única quebra no fim do arquivo;
   - a mesma conversão para markdown em toda execução (a usada ao comparar com o arquivo do projeto).
-- Ao fim de cada página sincronizada, **releia a página do Notion** e grave os dois hashes atuais.
+- Ao fim de cada página sincronizada, **releia a página do Notion** e grave os dois hashes atuais e a data de última edição.
 
 ## 3. Panorama antes de sincronizar (somente leitura)
 
-Antes de escrever qualquer coisa, leia todos os arquivos mapeados e as páginas correspondentes do Notion (sem alterar nada), calcule os hashes atuais e compare com os guardados. Percorra também **toda a árvore abaixo da raiz, recursivamente**, para achar páginas que não estão na tabela nem em Ignoradas.
+Antes de escrever qualquer coisa, leia todos os arquivos mapeados e as páginas correspondentes do Notion (sem alterar nada), calcule os hashes atuais e compare com os guardados. Percorra também a árvore abaixo da raiz, **até a profundidade configurada**, para achar páginas que não estão na tabela nem em Ignoradas.
+
+**Pré-filtro:** para cada página mapeada, consulte primeiro a data de última edição. Se for igual à da coluna "Editada em" e o hash do projeto também for igual ao guardado, o item é OK sem baixar o conteúdo da página. Se a data diferir, baixe o conteúdo e compare o hash (a data pode mudar sem mudar o conteúdo).
 
 O status é apenas comparação de hash:
 
@@ -110,7 +116,7 @@ A análise de cada item descobre o que aconteceu:
    - Os dois diferem (ou não há hash guardado e os conteúdos divergem): mostre as diferenças e pergunte qual prevalece, trecho a trecho quando fizer sentido.
    - Conteúdo convertido idêntico ao da página, apesar do hash diferente: não escreva nada, só atualize os hashes.
 5. Aplique apenas o que mudou (notion-update-page), sem reescrever a página inteira, para preservar comentários, menções e blocos do Notion.
-6. Releia o Notion e atualize os hashes na tabela.
+6. Releia o Notion e atualize os hashes e a data de edição na tabela.
 
 Anote para cada item o resultado (criado, alterado ou analisado sem alteração) para o resumo final.
 
