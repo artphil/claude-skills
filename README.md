@@ -7,6 +7,8 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 | Skill | O que faz |
 |-------|-----------|
 | [`dev`](dev/SKILL.md) | Fluxo de desenvolvimento para JavaScript, GDScript (Godot) e Python. Testes primeiro, microtasks delegadas por modelo (Haiku, Sonnet, Opus), validação por importância e relatório curto. |
+| [`grill-me`](grill-me/SKILL.md) | Transforma uma ideia crua (jogo, site, programa, texto ou documentação) em uma lista de tarefas pequenas e mensuráveis, salva como arquivo de spec. |
+| [`sync-notion`](sync-notion/SKILL.md) | Sincroniza arquivos do projeto com páginas do Notion, com base em `.claude/sync-notion.md` (hashes indicam o que mudou). Precisa do conector do Notion. |
 
 ## Instalação
 
@@ -14,19 +16,20 @@ Skills globais (todos os projetos):
 
 ```bash
 git clone https://github.com/artphil/claude-skills.git
-cp -r claude-skills/dev ~/.claude/skills/dev
+cp -r claude-skills/{dev,grill-me,sync-notion} ~/.claude/skills/
 ```
 
 Skills de um projeto só:
 
 ```bash
-cp -r claude-skills/dev <projeto>/.claude/skills/dev
+mkdir -p <projeto>/.claude/skills
+cp -r claude-skills/dev <projeto>/.claude/skills/
 ```
 
 Dica: para receber atualizações com `git pull`, use um link simbólico em vez de copiar:
 
 ```bash
-ln -s "$(pwd)/claude-skills/dev" ~/.claude/skills/dev
+for s in dev grill-me sync-notion; do ln -s "$(pwd)/claude-skills/$s" ~/.claude/skills/$s; done
 ```
 
 Depois é só chamar com `/dev` ou deixar o Claude carregar sozinho pela descrição.
@@ -37,12 +40,16 @@ Depois é só chamar com `/dev` ou deixar o Claude carregar sozinho pela descri�
 claude-skills/
 ├── README.md
 ├── LICENSE
-└── dev/
-    ├── SKILL.md
-    └── references/
-        ├── js.md
-        ├── godot.md
-        └── python.md
+├── dev/
+│   ├── SKILL.md
+│   └── references/
+│       ├── js.md
+│       ├── godot.md
+│       └── python.md
+├── grill-me/
+│   └── SKILL.md
+└── sync-notion/
+    └── SKILL.md
 ```
 
 ## Licença
