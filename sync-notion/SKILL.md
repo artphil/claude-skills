@@ -1,6 +1,6 @@
 ---
-name: "sync-notion"
-description: "Sincroniza arquivos relevantes do projeto com páginas do Notion com base em .claude/sync-notion.md. Use quando o usuário pedir sync-notion, sincronizar ou conferir projeto com Notion."
+name: sync-notion
+description: Sincroniza arquivos relevantes do projeto com páginas do Notion com base em .claude/sync-notion.md. Use quando o usuário pedir sync-notion, sincronizar ou conferir projeto com Notion.
 ---
 
 # sync-notion

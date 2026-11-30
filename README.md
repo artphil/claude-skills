@@ -12,6 +12,8 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 
 ## Instalação
 
+O `sync-notion` precisa do conector do Notion ativo no Claude.
+
 Skills globais (todos os projetos):
 
 ```bash

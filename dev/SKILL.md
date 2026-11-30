@@ -24,8 +24,8 @@ Vale para a conversa toda e é repassado aos agentes. Em qualquer modo, nunca ro
 
 ## 3. Tamanho da spec
 
-- **Pequena** (até 3 arquivos ou até 3 microtasks): fazer direto, sem agentes, seguindo testes primeiro (passo 5).
-- **Grande ou ambígua:** fluxo com agentes (passos 4 a 8).
+- **Pequena** (estimativa de até 3 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 5).
+- **Grande ou ambígua** (mais de 3 arquivos, ou requisitos incertos): fluxo com agentes (passos 4 a 8).
 
 ## 4. Planejamento
 
@@ -51,7 +51,7 @@ Em toda microtask e na tarefa global, quando couber teste, **o teste vem antes d
 2. Modo automático: rodar e confirmar que falha pelo motivo certo. Modo perguntando: indicar comando e resultado esperado.
 3. Implementar até passar.
 
-Os testes globais são escritos antes das microtasks e rodados no fim. Se não couber teste (visual, texto, config, cena de Godot), registrar o motivo e usar checklist de validação manual.
+O planejador define os testes globais no plano. Um agente os escreve antes das microtasks (no modelo recomendado no plano), e eles são rodados no fim. Se não couber teste (visual, texto, config, cena de Godot), registrar o motivo e usar checklist de validação manual.
 
 Regras de teste:
 - Antes de criar um teste, procurar um parecido para evoluir ou parametrizar.
@@ -64,7 +64,7 @@ Regras de teste:
 - Paralelo só com **conjuntos de arquivos disjuntos** (incluindo arquivos de teste). O plano deve garantir isso; se duas microtasks tocam o mesmo arquivo, rodar em sequência.
 - Cada agente recebe **só**: a microtask, os critérios, os testes a escrever, os arquivos relevantes, o modo de execução, as regras gerais abaixo e o arquivo de referência da stack dele.
 - Cada executor devolve, além do diff, um relato curto de testes: o que escreveu, o resultado antes de implementar (falhou por qual motivo) e o resultado final. No modo perguntando, o comando e o resultado esperado.
-- Guardar o ID de cada executor: ele mesmo faz as correções.
+- Guardar o ID de cada executor: ele mesmo faz as correções. Sem `SendMessage` disponível, abrir um novo agente do mesmo modelo com o feedback e o diff anexados.
 
 ## 7. Validação
 
@@ -82,6 +82,8 @@ Reprovado: enviar o feedback ao **mesmo executor** (SendMessage) e revalidar. M�
 Só quando tudo terminar. Curto: uma linha por microtask (modelo, ciclos), testes criados e o que ficou sem teste (com motivo), arquivos alterados, pendências que dependem de mim, e o comando para validar (`npm test`, `godot --check-only`, `pytest -x`) ou seu resultado se rodou no modo automático.
 
 ## Regras gerais
+
+Se houver CLAUDE.md ou instruções globais que conflitem com estas regras, vale o que eu escolhi nesta conversa (por exemplo, o modo de execução do passo 2).
 
 - Nada de `git commit` ou `git push` sem eu pedir. Eu reviso o diff.
 - Mesmo com commit permitido, nunca mencionar Claude, `Co-Authored-By` ou atribuição parecida no título ou na descrição.
