@@ -24,8 +24,8 @@ Vale para a conversa toda e é repassado aos agentes. Em qualquer modo, nunca ro
 
 ## 3. Tamanho da spec
 
-- **Pequena** (estimativa de até 3 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 5).
-- **Grande ou ambígua** (mais de 3 arquivos, ou requisitos incertos): fluxo com agentes (passos 4 a 8).
+- **Pequena** (estimativa de até 3 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 5) e as regras de escopo e divergência (passo 6). No fim, sugerir `/code-review` em sessão nova (passo 8).
+- **Grande ou ambígua** (mais de 3 arquivos, ou requisitos incertos): fluxo com agentes (passos 4 a 9).
 
 ## 4. Planejamento
 
@@ -57,6 +57,8 @@ Em toda microtask e na tarefa global, quando couber teste, **o teste vem antes d
 
 O planejador define os testes globais no plano. Um agente os escreve antes das microtasks (no modelo recomendado no plano), e eles são rodados no fim. Se não couber teste (visual, texto, config, cena de Godot), registrar o motivo e usar checklist de validação manual.
 
+**Correção de bug: vermelho primeiro.** Antes de corrigir, escrever o teste que reproduz o bug e fazê-lo falhar contra o código atual, pelo motivo do bug. Guardar a **mensagem de falha** para o relatório. No modo perguntando, indicar o comando e a falha esperada, e aguardar eu colar o resultado.
+
 Regras de teste:
 - **Nunca afrouxar uma asserção, tolerância ou valor esperado para o teste passar** (ex: trocar igualdade exata por `>`). Se o código não bate com o esperado, relatar a divergência.
 - Antes de criar um teste, procurar um parecido para evoluir ou parametrizar.
@@ -73,6 +75,11 @@ Regras de teste:
 - Guardar o ID de cada executor: ele mesmo faz as correções. Sem `SendMessage` disponível, abrir um novo agente do mesmo modelo com o feedback e o diff anexados.
 - **Escalar o modelo:** se o executor reprova no 1º ciclo por problema de qualidade de teste, o 2º ciclo vai para um agente do modelo acima (com o feedback e o diff anexados).
 
+Regras que valem para o fluxo direto e para cada executor:
+- **Escopo fechado:** entregar só o que a microtask ou a spec pede. Funcionalidade a mais vira spec própria, não brinde.
+- **Parar na divergência:** se a spec contradiz o código, muda o objetivo, ou deixa um comportamento em aberto, parar. O executor devolve a divergência ao coordenador, que leva a mim, e só retoma com a minha decisão. Nunca decidir sozinho. Comportamento combinado vira caso de teste antes do código.
+- **Abstração tardia:** prefira três linhas parecidas a uma abstração precipitada. Só extrair helper quando o terceiro caso mostrar a forma.
+
 ## 7. Validação
 
 Por importância:
@@ -88,9 +95,25 @@ Sem acesso ao repositório (média), o revisor recebe só o **diff, os critério
 
 Reprovado: enviar os itens que bloqueiam ao **mesmo executor** (SendMessage) e revalidar. As revisões seguintes verificam **só os itens abertos e regressões**, sem procurar problemas novos. Máximo **2 ciclos**; depois disso, registrar como pendência e seguir, pois o problema costuma estar no plano ou na spec.
 
-## 8. Relatório final
+## 8. Revisão final independente
 
-Só quando tudo terminar. Curto: uma linha por microtask (modelo, ciclos), testes criados e o que ficou sem teste (com motivo), arquivos alterados, pendências que dependem de mim, e o comando para validar (`npm test`, `godot --check-only`, `pytest -x`) ou seu resultado se rodou no modo automático.
+Com todas as microtasks aprovadas, despachar um subagente **Opus com contexto limpo** para revisar o conjunto. O prompt traz **só o alvo**: o diff total e a spec (ou os critérios). **Não repassar** o que foi concluído, tentado, descartado ou dado como resolvido, para o revisor não herdar a intenção da implementação.
+
+Agrupar o resultado por criticidade. Para cada problema: resumo curto e a melhor correção sugerida. Problemas reais voltam ao executor da microtask correspondente (dentro do limite de ciclos).
+
+Rodar a revisão na mesma sessão que implementou não conta como revisão independente e não deve ser reportado como tal. No fluxo direto (spec pequena), sugerir `/code-review` em **sessão nova**.
+
+## 9. Relatório final
+
+Só quando tudo terminar. Curto:
+
+- Tabela de critérios: uma linha por critério de aceite, com `Critério | Verificação que o fixa (teste ou artefato) | Resultado`. Critério sem verificação verde entra como **não atendido**.
+- Uma linha por microtask (modelo, ciclos).
+- Testes criados e o que ficou sem teste (com motivo).
+- Em correção de bug: a **mensagem de falha** da execução vermelha, citada.
+- Resultado da revisão final, por criticidade.
+- Arquivos alterados e pendências que dependem de mim.
+- O comando para validar (`npm test`, `godot --check-only`, `pytest -x`) ou seu resultado se rodou no modo automático.
 
 ## Regras gerais
 
