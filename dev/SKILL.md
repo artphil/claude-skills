@@ -9,7 +9,7 @@ Desenvolvimento em JavaScript, GDScript (Godot) e Python. Esta skill é autônom
 
 ## 1. Contexto
 
-Verificar se existe spec em `.claude/spec/*.md` (gerada pela skill `spec`) e, se houver, oferecer usá-la (listar os nomes). A spec traz importância e modelo sugerido por tarefa, que alimentam o planejamento. Sem contexto (projeto, objetivo, spec ou arquivos), perguntar antes de tudo, de forma curta. Com spec, seguir.
+Verificar se existe spec em `.claude/spec/<slug>/index.md` (gerada pela skill `spec`) e, se houver, oferecer as tarefas **prontas**: `Status: pendente` e com todas as dependências `feita`. Cada tarefa é um arquivo com escopo e `Pronto quando` (os critérios de aceite), importância e modelo sugerido (`n/a` é ignorado), que alimentam o planejamento. Várias tarefas prontas podem ser feitas juntas. Discussões do índice não são tarefas: se uma bloquear o que quero fazer, avisar e sugerir a skill `spec`. Ao terminar, perguntar se marco a tarefa como `feita`. Sem contexto (projeto, objetivo, spec ou arquivos), perguntar antes de tudo, de forma curta. Com spec, seguir.
 
 ## 2. Modo de execução
 
@@ -57,7 +57,7 @@ Valem para o fluxo direto e para cada executor:
 
 Só quando tudo terminar, no fluxo direto e no com agentes. Curto:
 
-- Tabela de critérios: uma linha por critério de aceite, com `Critério | Verificação que o fixa (teste ou artefato) | Resultado`. Critério sem verificação verde entra como **não atendido**.
+- Tabela de critérios: uma linha por critério de aceite, com `Critério | Verificação que o fixa (teste ou artefato) | Resultado`. Critério sem verificação verde entra como **não atendido**; no modo perguntando, como **não verificado** até eu colar o resultado.
 - Fluxo com agentes: uma linha por microtask (modelo, ciclos) e o resultado da revisão final, por criticidade.
 - Testes criados e o que ficou sem teste (com motivo).
 - Em correção de bug: a **mensagem de falha** da execução vermelha, citada.

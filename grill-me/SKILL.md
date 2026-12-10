@@ -1,76 +1,93 @@
 ---
 name: grill-me
-description: Interroga o usuário, uma pergunta por vez, para estruturar e formalizar uma ideia ampla (jogo, site, programa, texto, documentação) em um brief salvo em .claude/brief/. Use quando o usuário pedir "grill me", trouxer uma ideia crua ou quiser clarear o escopo antes de planejar. Não gera tarefas: para isso existe a skill spec.
+description: Interroga o usuário, uma pergunta por vez, para transformar uma ideia (jogo, site, programa, texto, documentação) em um brief amplo, que cobre o máximo de partes sem esgotar nenhuma, salvo em .claude/brief/. Também aprofunda um tema pontual a pedido da skill spec, salvando um brief do tema. Use quando o usuário pedir "grill me", trouxer uma ideia crua ou quiser estruturar uma ideia antes de planejar. Não gera tarefas: para isso existe a skill spec.
 ---
 
 # grill-me
 
-Transforma uma ideia crua em um brief formal. Só interroga e registra. Não cria tarefas (isso é a skill `spec`).
+Transforma uma ideia em um brief, por perguntas sequenciais. No modo completo é amplo: cobre o máximo de partes da ideia, sem esgotar nenhuma. A profundidade vem do modo tema, chamado pela `spec`. Não cria tarefas (isso é a skill `spec`).
 
-## Como fazer perguntas
+## Perguntas
 
-Vale para qualquer pergunta desta skill, inclusive a de onde salvar.
+- Uma por vez. Espere a resposta.
+- Com respostas plausíveis e finitas: 2 a 5 opções curtas, contando "Outro" quando couber (não em sim/não). A mais provável primeiro. Pergunta aberta: texto livre.
+- Com AskUserQuestion, até 4 opções próprias (ela adiciona "Outra"). Sem a ferramenta, opções numeradas no chat, a última "Outro (descreva)".
+- Resposta vaga: reformule uma vez com exemplo. Persistindo, vai para Perguntas em aberto.
+- Mudou uma resposta: atualize só o que dependia dela.
+- Não pergunte o que já se sabe. Se for provável mas incerto, confirme.
+- Respostas contraditórias: aponte e peça a decisão.
 
-- Uma pergunta por vez. Espere a resposta antes da próxima, porque ela costuma mudar ou eliminar a seguinte.
-- No máximo 2 opções curtas e distintas, mais "Outra". Com mais de duas saídas plausíveis, escolha as 2 mais prováveis e deixe o resto para "Outra".
-- Pergunta aberta: aceite texto livre, sem opções.
-- Com a ferramenta AskUserQuestion, ela já adiciona "Outra", então não crie uma manual. Sem a ferramenta, escreva no chat com opções numeradas e termine com `3. Outra (descreva)`.
-- Resposta vaga: reformule uma vez com um exemplo. Se continuar vaga, registre em Suposições e siga.
-- Se o usuário mudar uma resposta anterior, atualize e siga, sem reabrir o resto.
-- Não pergunte o que dá para deduzir do contexto ou do projeto.
+## Modo completo (padrão)
 
-## Critério de parada
+1. Ideia e tipo (jogo, site, programa, texto, documentação ou outro).
+2. Núcleo: motivação, objetivo, público, sucesso.
+3. Partes do tipo, com uma ou duas perguntas por parte, só para saber o que ela é e se está definida. Não aprofunde:
+   - **Jogo:** gênero e referências, loop central, mecânicas e controles, progressão, economia, conteúdo, UI, arte e áudio, plataforma, monetização, salvamento.
+   - **Site:** conversão, jornadas, páginas, conteúdo, funcionalidades, visual, acessibilidade e SEO, stack, integrações.
+   - **Programa:** usuários, casos de uso, entradas e saídas, dados, interfaces, integrações, stack, desempenho, segurança, erros e casos limite.
+   - **Texto:** formato, premissa ou tese, tom, estrutura e extensão, personagens ou argumentos, fontes, prazo.
+   - **Documentação:** leitor, escopo, estrutura, fontes de verdade, exemplos, formato, manutenção.
+   - **Outro:** monte as partes com o usuário.
+4. Limites: escopo mínimo, fora de escopo, prioridades, restrições, riscos e dependências.
+5. Revisão: mostre o brief, pergunte "falta alguma parte?" e confirme.
 
-Pare quando estes campos estiverem preenchidos: objetivo, tipo, escopo mínimo, fora de escopo e prioridade. Público e restrições só entram se mudarem o escopo.
+Parte que o usuário não sabe ou quer deixar para depois fica como "em aberto" e vai para Perguntas em aberto, sem insistir. Encerre quando todas as partes foram tocadas e a revisão não trouxer nada novo, ou com "chega".
 
-O usuário pode encerrar antes ("chega", "pode gerar"). Nesse caso, assuma o mais razoável e liste em Suposições.
+## Modo tema (chamada pela spec)
 
-Só vira Decisão adiada o que o usuário adiar de propósito ("decidir depois"). Dúvida que ele pode responder agora é perguntada.
+Recebe um tema (uma discussão do índice da `spec`). Aprofunde só nele: decisões, regras, casos, escopo e riscos, o bastante para virar tarefas bem definidas. Se o tema for grande, proponha dividi-lo e trate um por vez. Encerre quando não restar dúvida que bloqueie tarefas, ou com "chega".
 
-## Onde salvar
+Salve o brief do tema e devolva à `spec` o caminho e um resumo curto das decisões e do que continuou em aberto.
 
-1. Verifique se está em um repositório: `git rev-parse --show-toplevel`.
-2. Se estiver, salve em `<raiz>/.claude/brief/<slug>.md`, criando a pasta se preciso. Slug curto, minúsculo, com hífens (ex: `jogo-idle-pesca`).
-3. Fora de repositório, pergunte onde salvar (pasta atual ou home, mais "Outra"). Não escolha por conta própria.
-4. Se já existir, pergunte: criar `<slug>-2` ou substituir. Não sobrescreva em silêncio.
-5. Não faça commit nem push.
+## Arquivo
 
-## Formato do brief
+- Em repositório (`git rev-parse --show-toplevel`): modo completo em `<raiz>/.claude/brief/<slug>.md`; modo tema em `<raiz>/.claude/brief/<slug>/<tema>.md`. Nomes em kebab-case. Fora de repositório, pergunte onde salvar.
+- Crie ao fim do primeiro bloco e atualize a cada bloco, para uma interrupção não perder nada.
+- Se já existir: continuar, criar `-2` ou substituir. Nunca sobrescreva em silêncio.
+- Sem commit nem push.
 
-Todos os campos sempre, com `nenhuma` ou `n/a` quando vazios.
+## Formato
+
+Os títulos são fixos, pois a skill `spec` os lê. Vazio: `nenhuma` ou `n/a`.
+
+Brief completo:
 
 ```markdown
 # <Nome da ideia>
 
 ## Resumo
-<2 a 3 frases>
-
 ## Tipo
-<jogo | site | programa | texto | documentação>
-
+## Motivação
 ## Objetivo
-<uma frase>
-
 ## Público
-
+## Critérios de sucesso
 ## Escopo mínimo
-- <o que precisa existir para a ideia valer>
-
 ## Fora de escopo
-- <o que ficou de fora de propósito>
-
 ## Prioridades
-1. <ordem do que importa mais>
-
 ## Restrições
-
+## Riscos e dependências
+## Partes
+### <parte>
+O que é, em 1 a 3 frases. Estado: definida | em aberto
+## Decisões tomadas
+- <decisão> (motivo)
+## Perguntas em aberto
 ## Suposições
-- <o que foi assumido sem confirmação>
+```
 
-## Decisões adiadas
-- <o que o usuário quis decidir depois>
+Brief de tema:
+
+```markdown
+# <Tema> (parte de <slug>)
+
+## Decisões
+- <decisão> (motivo)
+## Detalhamento
+## Escopo
+## Riscos e dependências
+## Perguntas em aberto
 ```
 
 ## Resposta final
 
-Curta: caminho do arquivo e uma linha de resumo. Termine com: "Para virar tarefas, use a skill spec."
+Modo completo: caminho do arquivo, quantas partes ficaram definidas e quantas em aberto, e "Para virar tarefas, use a skill spec.". Modo tema: só o que a `spec` precisa (caminho e resumo).

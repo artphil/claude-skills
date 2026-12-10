@@ -1,77 +1,90 @@
 ---
 name: spec
-description: Transforma uma ideia em uma lista de tarefas pequenas e mensuráveis, salva como spec em .claude/spec/. Usa o brief da skill grill-me ou, se não houver, roda a grill-me antes. Use quando o usuário pedir spec, planejar, quebrar, destrinchar ou organizar um projeto em tarefas. Não use para pedido de código pontual ou tarefa já definida.
+description: Transforma um brief em tarefas executáveis e em discussões para o que ainda não está definido, salvos em .claude/spec/. Cada tarefa bem definida vira um arquivo com escopo e critérios de aceite; o resto fica como discussão no índice e é resolvido sob demanda, com a skill grill-me quando for complexo. Use quando o usuário pedir spec, planejar, quebrar, destrinchar, organizar um projeto em tarefas ou retomar uma spec. Não use para pedido de código pontual ou tarefa já definida.
 ---
 
 # spec
 
-Converte um brief em uma lista de tarefas aplicáveis, no formato que a skill `dev` lê. Não reabre o interrogatório.
+Transforma um brief em tarefas e discussões. O objetivo é que tudo vire tarefa: o que está bem definido vira um arquivo de tarefa; o que não está fica como discussão no índice até ser resolvido.
+
+## Estrutura
+
+```
+.claude/spec/<slug>/index.md        discussões abertas e lista de tarefas
+.claude/spec/<slug>/001-<nome>.md   uma tarefa por arquivo
+```
+
+O brief principal fica em `.claude/brief/<slug>.md`; os briefs de tema, em `.claude/brief/<slug>/`.
 
 ## Entrada
 
-- Brief indicado pelo usuário, ou o único existente em `.claude/brief/`. Se houver vários, pergunte qual.
-- Sem brief: rode a skill `grill-me` pelo Skill tool e use o brief gerado.
+- Brief indicado pelo usuário, ou o único em `.claude/brief/`. Se houver vários, pergunte qual.
+- Sem brief: rode a `grill-me` (modo completo) pelo Skill tool e use o brief gerado.
 - Se o usuário disser "só gera": monte o brief a partir da mensagem e registre as lacunas em Suposições.
-- Perguntas permitidas (uma por vez, no máximo 2 opções mais "Outra"): qual brief usar, dividir em specs, onde salvar, o que fazer com arquivo existente.
+- Se já existir `.claude/spec/<slug>/index.md`, é uma retomada. Pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?", registre a resposta no brief (Decisões tomadas) e siga para as discussões.
 
-## Do brief para as tarefas
+## Tarefa ou discussão
 
-- Escopo mínimo gera as tarefas.
-- Fora de escopo nunca vira tarefa.
-- Prioridades definem a ordem; as primeiras tarefas destravam as seguintes.
-- Decisões adiadas viram tarefas do tipo Discutir.
-- Cada tarefa é claramente menor que a ideia e cabe em uma sessão focada. Se exige "primeiro decidir X, depois fazer Y", são duas tarefas.
-- Alvo: 5 a 12 tarefas (1 a 3 se a ideia for pequena). Se passar de 12, pergunte se divide em specs por fase.
-- Dependências só quando existirem de fato.
+Uma parte vira **tarefa** só se tiver: objetivo claro, escopo fechado, "Pronto quando" verificável, nenhuma decisão aberta e tamanho de uma sessão focada. Senão, vira **discussão**.
 
-## Tipos de tarefa
+- Partes "definida" do brief geram tarefas. Partes "em aberto" e Perguntas em aberto geram discussões.
+- Fora de escopo nunca vira tarefa. Prioridades definem a ordem.
+- Riscos e dependências viram `Depende de` nas tarefas e `bloqueia` nas discussões.
+- Tarefa grande demais: divida.
 
-- **Desenvolver**: produzir algo que funciona (código, mecânica, tela, script, protótipo).
-- **Escrever**: produzir texto (capítulo, seção de documentação, roteiro).
-- **Discutir**: resolver uma dúvida ou escolha. A saída é uma decisão ou novas tarefas.
+## Discussões
 
-## Critério de pronto mensurável
+Cada uma no índice, com a pergunta-chave e as tarefas que ela bloqueia (ou "nenhuma"). Depois de gerar o índice, ofereça resolver a que mais bloqueia; o usuário escolhe qual e quando.
 
-Verificável por qualquer pessoa, sem interpretação:
+- **Simples** (resposta curta): pergunte direto, com 2 a 5 opções, incluindo "Outro" quando couber. A resposta entra no escopo das tarefas resultantes.
+- **Complexa:** rode a `grill-me` em modo tema pelo Skill tool. Ela salva o brief do tema e devolve o caminho e o resumo. Gere as tarefas a partir dele (campo Origem).
+- **Apague a discussão do índice só depois de o resultado estar salvo** (em tarefa ou em brief de tema). Se sobrou algo em aberto, troque pela pergunta restante.
 
-- Desenvolver: "o jogador move o personagem com as setas e colide com paredes".
-- Escrever: "texto de ~800 palavras cobrindo A, B e C".
-- Discutir: "decisão registrada entre A e B, com motivo em 2 frases".
+## Arquivo de tarefa
 
-Evite "melhorar", "ficar bom", "entender melhor".
+```markdown
+# <Título curto no imperativo>
 
-## Onde salvar
+- **Tipo:** Desenvolver | Escrever
+- **Status:** pendente | feita
+- **Importância:** baixa | média | alta
+- **Modelo sugerido:** Haiku | Sonnet | Opus | n/a
+- **Origem:** <caminho do brief>
+- **Depende de:** <números> | nenhuma
 
-1. Em repositório (`git rev-parse --show-toplevel`): `<raiz>/.claude/spec/<slug>.md`, com o mesmo slug do brief.
-2. Fora de repositório, pergunte onde salvar.
-3. Se já existir, pergunte: criar `<slug>-2` ou substituir.
-4. Não faça commit nem push.
+## Escopo
+<o que entra e o que não entra>
 
-## Formato
+## Pronto quando
+- <critério verificável>
+```
+
+Pronto quando é verificável sem interpretação. Ex.: "o jogador move o personagem com as setas e colide com paredes"; "texto de ~800 palavras cobrindo A, B e C". Evite "melhorar" e "ficar bom".
+
+Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus para arquitetura ou parte delicada. `n/a` em Escrever. Importância e modelo alimentam o planejamento da skill `dev`.
+
+## Índice
 
 ```markdown
 # <Nome da ideia>
 
-**Objetivo:** <uma frase>
-**Tipo:** <jogo | site | programa | texto | documentação>
 **Brief:** .claude/brief/<slug>.md
 
-## Suposições
-- <herdadas do brief ou assumidas aqui>
+## Discussões
+- <pergunta-chave> (bloqueia: 003, 004)
 
 ## Tarefas
-
-### 1. <Título curto no imperativo>
-- **Tipo:** Desenvolver | Escrever | Discutir
-- **Importância:** baixa | média | alta
-- **Modelo sugerido:** Haiku | Sonnet | Opus | n/a
-- **Pronto quando:** <critério verificável>
-- **Depende de:** <números> | nenhuma
-- **Gera:** <o que a decisão produz> (só em Discutir)
+| # | Tarefa | Status | Depende de |
+|---|--------|--------|------------|
+| 001 | <título> | pendente | nenhuma |
 ```
 
-Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus para arquitetura ou parte delicada. Use `n/a` em Escrever e Discutir. Importância e modelo alimentam o planejamento da skill `dev`.
+## Salvar
+
+- Em repositório (`git rev-parse --show-toplevel`): `<raiz>/.claude/spec/<slug>/`. Fora dele, pergunte onde salvar.
+- Numere as tarefas em sequência (001, 002...). Em retomada, só acrescente tarefas novas: não altere nem apague as existentes, e marque `feita` apenas quando o usuário disser que terminou.
+- Sem commit nem push.
 
 ## Resposta final
 
-Curta: caminho do arquivo, quantidade de tarefas e, se houver, a tarefa Discutir mais importante para começar. Não repita o conteúdo no chat.
+Curta: caminho do índice, tarefas criadas e discussões abertas. Não repita o conteúdo no chat.

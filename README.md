@@ -7,8 +7,8 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 | Skill | O que faz |
 |-------|-----------|
 | [`dev`](dev/SKILL.md) | Fluxo de desenvolvimento para JavaScript, GDScript (Godot) e Python. Testes primeiro, microtasks delegadas por modelo (Haiku, Sonnet, Opus), validação por importância e relatório curto. |
-| [`grill-me`](grill-me/SKILL.md) | Interroga, uma pergunta por vez, para estruturar uma ideia crua (jogo, site, programa, texto ou documentação) em um brief salvo em `.claude/brief/`. |
-| [`spec`](spec/SKILL.md) | Transforma o brief (ou roda a `grill-me` para obtê-lo) em uma lista de tarefas pequenas e mensuráveis, salva em `.claude/spec/`. |
+| [`grill-me`](grill-me/SKILL.md) | Interroga, uma pergunta por vez, para transformar uma ideia crua (jogo, site, programa, texto ou documentação) em um brief amplo em `.claude/brief/`. Também aprofunda um tema a pedido da `spec`. |
+| [`spec`](spec/SKILL.md) | Transforma o brief em tarefas executáveis (um arquivo cada) e em discussões para o que ainda não está definido, em `.claude/spec/<slug>/`. Discussões complexas são resolvidas com a `grill-me`. |
 | [`sync-notion`](sync-notion/SKILL.md) | Sincroniza arquivos do projeto com páginas do Notion, com base em `.claude/sync-notion.md` (hashes indicam o que mudou). Precisa do conector do Notion. |
 
 ## Instalação

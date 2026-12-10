@@ -6,7 +6,7 @@ Ler só quando a spec for grande ou ambígua. As regras de testes primeiro, de e
 
 Agente **Opus** (effort medium; **high** se a spec for muito grande, ambígua ou arquitetural). Ler só o código relevante e devolver um plano **compacto** (tabela ou lista curta, sem prosa) com:
 
-- **Decisões do dono:** lista das decisões que dependem de mim, cada uma com a recomendação do planejador. A execução **só começa depois da minha resposta**. O que virar texto de spec vai para `pending.md` (ao lado da spec), sem editar a spec.
+- **Decisões do dono:** lista das decisões que dependem de mim, cada uma com a recomendação do planejador. A execução **só começa depois da minha resposta**. O que virar texto de spec vai para `.claude/dev-pendente.md`, sem editar a spec.
 - **Microtasks** que:
   - sejam agrupadas quando triviais e relacionadas (ex: renomear + ajustar imports), evitando microtasks minúsculas;
   - tenham: título, arquivos, dependências, critérios de aceite verificáveis, testes a escrever primeiro (ou motivo de não caber), importância (baixa, média, alta) e modelo recomendado.
@@ -50,7 +50,7 @@ Reprovado: enviar os itens que bloqueiam ao **mesmo executor** (SendMessage) e r
 
 ## Revisão final independente
 
-Com todas as microtasks aprovadas, despachar um subagente **Opus com contexto limpo** para revisar o conjunto. O prompt traz **só o alvo**: o diff total e a spec (ou os critérios). **Não repassar** o que foi concluído, tentado, descartado ou dado como resolvido, para o revisor não herdar a intenção da implementação.
+Com todas as microtasks aprovadas, despachar um subagente **Opus com contexto limpo** para revisar o conjunto. O prompt traz **só o alvo**: o diff total e a spec (ou os critérios). Ele tem leitura do repositório (chamadores, tipos); no modo automático, pode rodar os testes em cópia descartável. **Não repassar** o que foi concluído, tentado, descartado ou dado como resolvido, para o revisor não herdar a intenção da implementação.
 
 Agrupar o resultado por criticidade. Para cada problema: resumo curto e a melhor correção sugerida. Problemas reais voltam ao executor da microtask correspondente, com **no máximo 1 ciclo de correção** após a revisão final; o que sobrar vira pendência no relatório.
 
