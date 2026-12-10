@@ -18,10 +18,10 @@ O brief principal fica em `.claude/brief/<slug>.md`; os briefs de tema, em `.cla
 
 ## Entrada
 
-- Brief indicado pelo usuário, ou o único em `.claude/brief/`. Se houver vários, pergunte qual.
+- Brief indicado pelo usuário, ou o único `.md` na raiz de `.claude/brief/` (subpastas são briefs de tema e não entram). Se houver vários, liste cada um com o estado (sem spec; spec com N tarefas e M discussões; com partes novas) e pergunte qual.
 - Sem brief: rode a `grill-me` (modo completo) pelo Skill tool e use o brief gerado.
 - Se o usuário disser "só gera": monte o brief a partir da mensagem e registre as lacunas em Suposições.
-- Se já existir `.claude/spec/<slug>/index.md`, é uma retomada. Pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?", registre a resposta no brief (Decisões tomadas) e siga para as discussões.
+- Se já existir `.claude/spec/<slug>/index.md`, é uma retomada. Pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?", registre a resposta no brief (Decisões tomadas). Depois compare: as Partes e Perguntas em aberto do brief, e os briefs de tema (`.claude/brief/<slug>/`), que não aparecem na Origem de nenhuma tarefa ou discussão, são novos e entram no fluxo. O resto já foi tratado: não duplique.
 
 ## Tarefa ou discussão
 
@@ -49,7 +49,7 @@ Cada uma no índice, com a pergunta-chave e as tarefas que ela bloqueia (ou "nen
 - **Status:** pendente | feita
 - **Importância:** baixa | média | alta
 - **Modelo sugerido:** Haiku | Sonnet | Opus | n/a
-- **Origem:** <caminho do brief>
+- **Origem:** <brief> > <parte ou pergunta>, ou o caminho do brief de tema
 - **Depende de:** <números> | nenhuma
 
 ## Escopo
@@ -71,7 +71,7 @@ Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus p
 **Brief:** .claude/brief/<slug>.md
 
 ## Discussões
-- <pergunta-chave> (bloqueia: 003, 004)
+- <pergunta-chave> (origem: <brief> > <parte>; bloqueia: 003, 004)
 
 ## Tarefas
 | # | Tarefa | Status | Depende de |
