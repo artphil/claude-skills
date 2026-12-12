@@ -18,10 +18,15 @@ O brief principal fica em `.claude/brief/<slug>.md`; os briefs de tema, em `.cla
 
 ## Entrada
 
-- Brief indicado pelo usuário (qualquer caminho), ou o único `.md` na raiz de `.claude/brief/` (subpastas são briefs de tema e não entram). Se houver vários, liste cada um com o estado (sem spec; spec com N tarefas e M discussões; com partes novas) e pergunte qual.
+- **Sempre pergunte qual é a fonte de dados**, uma pergunta (2 a 5 opções, a recomendada primeiro, mais "Outro"), e só siga depois da resposta. Nunca assuma uma fonte, nem quando houver um único brief. Se o usuário já indicou a fonte no pedido (um caminho, ou "só gera"), isso é a resposta: não pergunte de novo.
+- **Opções da pergunta:**
+  - Os `.md` da raiz de `.claude/brief/` (subpastas são briefs de tema e não entram), cada um com o estado (sem spec; spec com N tarefas e M discussões; com partes novas). Com um único brief, ele é a opção recomendada, mas aguarda a confirmação. Com vários, recomende o que tem partes novas ou ainda não tem spec.
+  - Outro documento (GDD, PRD, outline, plano ou qualquer arquivo): o usuário informa o caminho em "Outro".
+  - Uma ideia nova: rodar a `grill-me` (modo completo) antes.
+  - Só a mensagem: montar o brief a partir do que o usuário escreveu, sem interrogatório.
 - O documento pode estar em qualquer formato (brief genérico, GDD, PRD, outline, plano). Leia por **conteúdo**: escopo mínimo ou MVP, fora de escopo, prioridades, restrições e riscos viram o que o brief genérico traria; cada seção de parte com `Estado: definida | em aberto` é uma parte. Na Origem das tarefas, use o nome da seção. Se a seção tiver um link `Detalhes:` para um arquivo de aprofundamento, leia o arquivo também e use o caminho dele na Origem.
-- Sem brief: rode a `grill-me` (modo completo) pelo Skill tool e use o brief gerado.
-- Se o usuário disser "só gera": monte o brief a partir da mensagem e registre as lacunas em Suposições.
+- Fonte "ideia nova": rode a `grill-me` (modo completo) pelo Skill tool e use o documento gerado.
+- Fonte "só a mensagem" (ou "só gera"): monte o brief a partir da mensagem e registre as lacunas em Suposições.
 - Se já existir `.claude/spec/<slug>/index.md`, é uma retomada. Pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?", registre a resposta no brief (Decisões tomadas). Depois compare: as Partes e Perguntas em aberto do brief, e os briefs de tema (`.claude/brief/<slug>/`), que não aparecem na Origem de nenhuma tarefa ou discussão, são novos e entram no fluxo. O resto já foi tratado: não duplique.
 
 ## Tarefa ou discussão

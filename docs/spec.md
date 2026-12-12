@@ -4,21 +4,23 @@ Fonte: [`spec/SKILL.md`](../spec/SKILL.md)
 
 ```mermaid
 flowchart TD
-    A([Pedido de spec]) --> B{"Já existe<br/>.claude/spec/slug/index.md?"}
+    A([Pedido de spec]) --> Q{"Fonte já indicada<br/>no pedido?"}
+    Q -- não --> Q1["Perguntar a fonte de dados<br/>sugerir os briefs de .claude/brief/ com o estado<br/>e AGUARDAR a confirmação"]
+    Q -- sim --> B
+    Q1 --> Q2{Fonte escolhida}
+    Q2 -- "brief ou documento" --> B
+    Q2 -- "ideia nova" --> E4[Rodar grill-me em modo completo]
+    Q2 -- "só a mensagem" --> E3["Montar brief da mensagem<br/>lacunas em Suposições"]
+    E4 --> F
+    E3 --> F
+
+    B{"Já existe<br/>.claude/spec/slug/index.md?"}
 
     B -- sim --> R1["Retomada: perguntar o que mudou<br/>registrar no brief (Decisões tomadas)"]
     R1 --> R2["Comparar com a Origem das tarefas e discussões:<br/>partes, perguntas e briefs de tema novos entram no fluxo<br/>o resto não é duplicado"]
     R2 --> D
 
-    B -- não --> E{Brief disponível?}
-    E -- "indicado ou único" --> F
-    E -- vários --> E1["Listar com o estado de cada um<br/>perguntar qual"]
-    E1 --> F
-    E -- nenhum --> E2{"Usuário disse<br/>'só gera'?"}
-    E2 -- sim --> E3["Montar brief da mensagem<br/>lacunas em Suposições"]
-    E2 -- não --> E4[Rodar grill-me em modo completo]
-    E3 --> F
-    E4 --> F
+    B -- não --> F
 
     F[Ler o brief] --> G{"Cada parte tem objetivo claro,<br/>escopo fechado, Pronto quando verificável,<br/>sem decisão aberta e cabe em 1 sessão?"}
     G -- sim --> H["Vira tarefa<br/>(grande demais: dividir)"]
