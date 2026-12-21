@@ -51,6 +51,7 @@ Valem para o fluxo direto e para cada executor:
 
 - **Escopo fechado:** entregar só o que a tarefa ou a spec pede. Funcionalidade a mais vira spec própria, não brinde.
 - **Parar na divergência:** se a spec contradiz o código, muda o objetivo, ou deixa um comportamento em aberto, parar. Levar a divergência a mim e só retomar com a minha decisão. No fluxo com agentes, o executor devolve ao coordenador, que leva a mim. Nunca decidir sozinho. Comportamento combinado vira caso de teste antes do código.
+- **Nomes em inglês:** variáveis, constantes, funções e métodos, classes, nodes, arquivos e pastas de código criados (inclusive os de teste e os nomes dos casos de teste) ficam em inglês, seguindo a convenção da stack. Em projeto existente com outro padrão, confirmar antes de divergir.
 - **Abstração tardia:** prefira três linhas parecidas a uma abstração precipitada. Só extrair helper quando o terceiro caso mostrar a forma.
 
 ## 6. Relatório final
