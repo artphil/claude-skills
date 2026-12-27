@@ -7,8 +7,8 @@ Três pastas, três ciclos de vida:
 | Pasta | Conteúdo | Vida |
 |-------|----------|------|
 | `.claude/brief/` | discussão (`grill-me`) | descartável |
-| `docs/spec/<slug>/` e `docs/gdd.md` (jogo) | decisões finais | permanente e atualizável |
-| `.claude/backlog/<slug>/<parte>/` | tarefas de uma parte | descartável |
+| `docs/spec/` e `docs/gdd.md` (jogo) | decisões finais | permanente e atualizável |
+| `.claude/backlog/<parte>/` | tarefas de uma parte | descartável |
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ flowchart TD
         C3 -- sim --> C4["Ler references/gdd.md<br/>medir tamanhos com wc e awk"]
         C3 -- não --> C5
         C4 --> C5
-        C5["UMA aprovação: o que será escrito,<br/>local, GDD (criar ou atualizar)<br/>e divisão de seção (80 ou 300 linhas)<br/>AGUARDAR"] --> C6["Gravar: docs/gdd.md e docs/gdd/<br/>docs/spec/slug/index.md e area.md<br/>atualizar só as seções afetadas<br/>registrar rastreio no índice"]
+        C5["UMA aprovação: o que será escrito,<br/>local, GDD (criar ou atualizar)<br/>e divisão de seção (80 ou 300 linhas)<br/>AGUARDAR"] --> C6["Gravar: docs/gdd.md e docs/gdd/<br/>docs/spec/index.md e area.md<br/>atualizar só as seções afetadas<br/>registrar rastreio no índice"]
         C6 --> C7[Oferecer descartar os briefs<br/>consolidados, só com ok explícito]
     end
 
@@ -52,7 +52,7 @@ flowchart TD
         B6 -- sim --> B7[Não gerar a tarefa dependente<br/>segue em Pendências]
         B6 -- não --> B8
         B7 --> B8["Gerar tarefas só de decisões finais<br/>Origem aponta para a seção da spec"]
-        B8 --> B9["Gravar em paralelo, numa mensagem:<br/>.claude/backlog/slug/parte/<br/>index.md e 001-nome.md..."]
+        B8 --> B9["Gravar em paralelo, numa mensagem:<br/>.claude/backlog/parte/<br/>index.md e 001-nome.md..."]
     end
 
     B9 --> Z["Resposta curta: o que foi gravado<br/>e pendências abertas"]

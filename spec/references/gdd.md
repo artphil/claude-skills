@@ -49,7 +49,7 @@ awk '/^## /{if(t)print n,t;t=$0;n=0;next}{n++}END{print n,t}' docs/gdd.md   # li
 - A fonte da verdade é o arquivo extraído. Atualize o resumo do `gdd.md` só quando a decisão central mudar, para não duplicar conteúdo.
 - Nomes em kebab-case, links relativos. Atualize o rastreio do `index.md` e a `Origem` das tarefas para o arquivo real.
 - **Proponha a divisão no passo de aprovação da consolidação**, mostrando qual seção sai e o novo arquivo. Nunca divida sem aprovação.
-- A mesma regra de 80 e 300 linhas vale para os arquivos de área em `docs/spec/<slug>/`.
+- A mesma regra de 80 e 300 linhas vale para os arquivos de área em `docs/spec/`.
 
 ## Leitura ao atualizar
 

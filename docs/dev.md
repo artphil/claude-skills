@@ -6,7 +6,7 @@ Fontes: [`dev/SKILL.md`](../dev/SKILL.md) e [`dev/references/fluxo-agentes.md`](
 
 ```mermaid
 flowchart TD
-    A([Início]) --> B{"Existe backlog em<br/>.claude/backlog/slug/parte?"}
+    A([Início]) --> B{"Existe backlog em<br/>.claude/backlog/parte?"}
     B -- sim --> B1["Ler só o índice do backlog<br/>oferecer tarefas prontas<br/>abrir só as escolhidas e a seção da spec (Origem)"]
     B1 --> B2{"Pendência da spec bloqueia<br/>o que quero fazer?"}
     B2 -- sim --> B3[Avisar e sugerir a skill spec]

@@ -22,10 +22,10 @@ Discute uma ideia por perguntas sequenciais e registra em um **brief**: rascunho
 Primeiro confira se existe base, sem abrir arquivos: `ls .claude/brief/*.md docs/spec 2>/dev/null`. **Sem base**, vá direto ao modo completo, sem perguntar. **Com base**, pergunte (2 opções mais "Outro"): **ideia nova** ou **usar uma base**, a menos que o usuário já tenha dito (ex: "aprofundar o loop central"). Chamada pela `spec` entra direto no modo tema.
 
 - **Ideia nova:** modo completo, abaixo.
-- **Usar uma base:** a base é a **spec** em `docs/spec/<slug>/` ou um brief existente em `.claude/brief/` (só a raiz). Liste as opções com o estado (spec: seções e pendências; brief: partes definidas e em aberto), ou aceite um caminho. Leia o mínimo: da spec, o `index.md` e a seção pedida; do brief, só o que importa (`grep -n "^Estado: em aberto"` para achar as partes em aberto). Depois de escolhida, pergunte o que fazer:
+- **Usar uma base:** a base é a **spec** em `docs/spec/` ou um brief existente em `.claude/brief/` (só a raiz). Liste as opções com o estado (spec: seções e pendências; brief: partes definidas e em aberto), ou aceite um caminho. Leia o mínimo: da spec, o `index.md` e a seção pedida; do brief, só o que importa (`grep -n "^Estado: em aberto"` para achar as partes em aberto). Depois de escolhida, pergunte o que fazer:
   - **Completar** (brief): pergunte só as partes `em aberto` e as Perguntas em aberto, atualizando o mesmo brief.
   - **Aprofundar um assunto:** modo tema, a partir de uma seção da base.
-  - **Derivar uma ideia nova** (ex: sequência ou variante): crie um brief novo, com outro slug. Se a base é a spec, as decisões dela entram como Decisões tomadas e as partes já decididas como `definida`. Confirme com o usuário o que se mantém e pergunte só o que muda.
+  - **Derivar uma ideia nova** (ex: sequência ou variante): crie um brief novo, com outro nome. Se a base é a spec, as decisões dela entram como Decisões tomadas e as partes já decididas como `definida`. Confirme com o usuário o que se mantém e pergunte só o que muda.
 
 ## Modo completo (ideia nova)
 
@@ -48,14 +48,14 @@ Parte que o usuário não sabe ou quer deixar para depois fica como "em aberto" 
 
 Chamado pela `spec` (uma pergunta complexa de uma parte) ou pelo usuário (uma seção do brief ou da spec). Aprofunde só nesse assunto: decisões, regras, casos, escopo e riscos, o bastante para virar decisão final e tarefas bem definidas. Se for grande, proponha dividi-lo e trate um por vez. Encerre quando não restar dúvida que bloqueie, ou com "chega".
 
-Salve sempre um **brief de tema** em `.claude/brief/<slug>/<tema>.md`, no formato de `references/tema.md` (que inclui a "Estrutura de capítulo", para capítulo de livro ou seção de texto). Não edite a spec: ela só muda pela skill `spec`, com aprovação.
+Salve sempre um **brief de tema** em `.claude/brief/<ideia>/<tema>.md`, no formato de `references/tema.md` (que inclui a "Estrutura de capítulo", para capítulo de livro ou seção de texto). Não edite a spec: ela só muda pela skill `spec`, com aprovação.
 
 - Chamado pela `spec`: devolva o caminho e um resumo curto das decisões e do que continuou em aberto.
 - Chamado pelo usuário: diga o caminho e que, para levar as decisões à spec, use a skill `spec`.
 
 ## Arquivo
 
-- Em repositório (`git rev-parse --show-toplevel`): `<raiz>/.claude/brief/<slug>.md`; brief de tema em `<raiz>/.claude/brief/<slug>/<tema>.md`. Nomes em kebab-case. Fora de repositório, pergunte onde salvar.
+- Em repositório (`git rev-parse --show-toplevel`): `<raiz>/.claude/brief/<ideia>.md`; brief de tema em `<raiz>/.claude/brief/<ideia>/<tema>.md`. Nomes em kebab-case. Fora de repositório, pergunte onde salvar.
 - Crie o arquivo ao fim do primeiro bloco e atualize ao fim de cada bloco, com uma única edição. **Bloco** é um grupo de 3 a 5 perguntas de um mesmo assunto (ex: o núcleo, ou duas ou três partes relacionadas). Assim uma interrupção não perde tudo, sem uma escrita por resposta.
 - Se já existir: continuar, criar `-2` ou substituir. Nunca sobrescreva em silêncio.
 - Sem commit nem push.

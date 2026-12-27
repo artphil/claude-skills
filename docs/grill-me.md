@@ -16,7 +16,7 @@ flowchart TD
     B1 --> B2{O que fazer?}
     B2 -- "completar (brief)" --> B3["Perguntar só partes em aberto<br/>atualizar o mesmo brief"]
     B2 -- "aprofundar um assunto" --> T1
-    B2 -- "derivar ideia nova" --> B4["Novo brief com outro slug<br/>decisões da spec entram como decididas<br/>perguntar só o que muda"]
+    B2 -- "derivar ideia nova" --> B4["Novo brief com outro nome<br/>decisões da spec entram como decididas<br/>perguntar só o que muda"]
     B4 --> CF
 
     subgraph COMP [Modo completo: amplo, sem esgotar cada parte]
@@ -50,8 +50,8 @@ flowchart TD
         Q2 -- "mudou resposta anterior" --> Q8[Atualizar só o que dependia dela]
     end
 
-    CF["Salvar .claude/brief/slug.md<br/>(criar no 1º bloco, 1 edição por bloco<br/>de 3 a 5 perguntas)"] --> CR["Resposta: caminho, partes definidas e em aberto<br/>'Para consolidar na spec, use a skill spec'"]
-    TF["Salvar brief de tema em<br/>.claude/brief/slug/tema.md<br/>(não edita a spec)"] --> TQ{Quem chamou?}
+    CF["Salvar .claude/brief/ideia.md<br/>(criar no 1º bloco, 1 edição por bloco<br/>de 3 a 5 perguntas)"] --> CR["Resposta: caminho, partes definidas e em aberto<br/>'Para consolidar na spec, use a skill spec'"]
+    TF["Salvar brief de tema em<br/>.claude/brief/ideia/tema.md<br/>(não edita a spec)"] --> TQ{Quem chamou?}
     TQ -- spec --> TR[Devolver à spec: caminho e resumo]
     TQ -- usuário --> TU["Dizer o caminho<br/>para levar à spec, use a skill spec"]
     B3 --> CR

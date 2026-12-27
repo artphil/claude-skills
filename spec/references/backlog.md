@@ -7,7 +7,7 @@ Ler só ao gerar ou retomar o backlog de uma parte. Gera as tarefas de **uma par
 - Pergunte qual parte (as áreas e seções da spec; recomende a de maior prioridade sem backlog), a menos que o usuário já tenha dito.
 - Só gera tarefas de decisões finais da spec. Se a parte tem pergunta em aberto, resolva antes: **simples**, pergunte direto (2 a 5 opções); **complexa**, rode a `grill-me` em modo tema e depois consolide a resposta na spec (com aprovação). Se o usuário adiar, não gere a tarefa que depende disso; ela segue em Pendências.
 - Uma parte vira **tarefa** só se tiver: objetivo claro, escopo fechado, "Pronto quando" verificável, nenhuma decisão aberta e tamanho de uma sessão focada. Tarefa grande demais: divida. Fora de escopo nunca vira tarefa; prioridades definem a ordem.
-- Salve em `<raiz>/.claude/backlog/<slug>/<parte>/` (fora de repositório, pergunte onde). Numere as tarefas em sequência (001, 002...).
+- Salve em `<raiz>/.claude/backlog/<parte>/` (fora de repositório, pergunte onde). Numere as tarefas em sequência (001, 002...).
 - **Grave o índice e todos os arquivos de tarefa em paralelo**, em uma única mensagem com várias chamadas de escrita.
 
 ## Arquivo de tarefa
@@ -36,7 +36,7 @@ Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus p
 ## Índice do backlog
 
 ```markdown
-# <Parte> (<slug>)
+# <Parte>
 
 **Spec:** <caminho do arquivo da spec ou do GDD>
 
@@ -51,7 +51,7 @@ Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus p
 Se o backlog da parte já existe, pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?". Para comparar a spec com a `Origem` das tarefas, não abra os arquivos de tarefa:
 
 ```bash
-grep -h "Origem" .claude/backlog/<slug>/<parte>/0*.md
+grep -h "Origem" .claude/backlog/<parte>/0*.md
 ```
 
 Seções novas ou alteradas sem tarefa geram tarefas novas. Não altere nem apague as existentes; marque `feita` só quando o usuário disser que terminou.

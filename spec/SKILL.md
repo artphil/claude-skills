@@ -10,8 +10,8 @@ Mantém a spec do projeto e gera backlogs. Três pastas, três ciclos de vida:
 | Pasta | Conteúdo | Vida |
 |-------|----------|------|
 | `.claude/brief/` | discussão, escrita pela `grill-me` | descartável |
-| `docs/spec/<slug>/` e, se for jogo, `docs/gdd.md` | decisões finais | permanente e atualizável |
-| `.claude/backlog/<slug>/<parte>/` | tarefas de uma parte | descartável |
+| `docs/spec/` e, se for jogo, `docs/gdd.md` | decisões finais | permanente e atualizável |
+| `.claude/backlog/<parte>/` | tarefas de uma parte | descartável |
 
 Fluxo: brief, **consolidar** na spec, **backlog** de uma parte, `dev`. As duas operações podem ser encadeadas.
 
@@ -21,7 +21,7 @@ Fluxo: brief, **consolidar** na spec, **backlog** de uma parte, `dev`. As duas o
 
 - **Fonte** (2 a 5 opções, a recomendada primeiro, mais "Outro"):
   - Os `.md` da raiz de `.claude/brief/` (subpastas são briefs de tema), cada um com o estado. Com um único brief, ele é o recomendado, mas aguarda confirmação. Com vários, recomende o que tem partes ainda não consolidadas.
-  - A spec existente em `docs/spec/<slug>/`: para atualizar ou gerar backlog.
+  - A spec existente em `docs/spec/`: para atualizar ou gerar backlog.
   - Outro documento: o usuário informa o caminho em "Outro".
   - Uma ideia nova: rodar a `grill-me` (modo completo) antes.
   - Só a mensagem: brief mínimo do que o usuário escreveu, sem interrogatório (lacunas em Suposições).
@@ -34,7 +34,7 @@ grep -c "^Estado: definida" .claude/brief/*.md
 grep -c "^Estado: em aberto" .claude/brief/*.md
 ```
 
-Quais já foram consolidados: leia só a tabela de rastreio de `docs/spec/<slug>/index.md`.
+Quais já foram consolidados: leia só a tabela de rastreio de `docs/spec/index.md`.
 
 Leia o brief escolhido por **conteúdo**, em qualquer formato: escopo mínimo, fora de escopo, prioridades, restrições e riscos, e cada seção de parte com `Estado: definida | em aberto`. Se uma seção tiver um link `Detalhes:`, leia o arquivo também.
 
@@ -48,16 +48,17 @@ Passa as **decisões finais** do brief para a spec. A spec é documento final: s
 - Estrutura:
 
 ```
-docs/spec/<slug>/index.md   visão, decisões gerais, mapa dos arquivos, pendências, rastreio
-docs/spec/<slug>/<area>.md  decisões de implementação por área (ex: arquitetura, dados, ui)
+docs/spec/index.md   visão, decisões gerais, mapa dos arquivos, pendências, rastreio
+docs/spec/<area>.md  decisões de implementação por área (ex: arquitetura, dados, ui)
 docs/gdd.md                 só jogo: documento final de design (sempre este caminho)
 docs/gdd/<secao>.md         só jogo: seções grandes extraídas do gdd.md
 ```
 
-O GDD fica fora de `docs/spec/<slug>/` (um jogo por repositório); o `index.md` aponta para ele no mapa dos arquivos. Outros tipos usam só `index.md` e áreas.
+O GDD fica fora de `docs/spec/` (um jogo por repositório); o `index.md` aponta para ele no mapa dos arquivos. Outros tipos usam só `index.md` e áreas.
 
 - **Rastreio:** o `index.md` tem uma tabela `Seção | Brief de origem`, para saber o que já foi consolidado e o que é novo em um brief. O GDD e as áreas não carregam referências de discussão.
-- **Local:** padrão `docs/spec/<slug>/` (versionada, fora de `.claude/`), mostrado na aprovação, onde o usuário pode mudar. O GDD é sempre `docs/gdd.md`. Fora de repositório, pergunte onde salvar.
+- **Local:** padrão `docs/spec/` (versionada, fora de `.claude/`), mostrado na aprovação, onde o usuário pode mudar. O GDD é sempre `docs/gdd.md`. Fora de repositório, pergunte onde salvar.
+- **Um projeto por repositório** é o normal, então os caminhos não têm nome de projeto. **Exceção:** se o repositório tiver dois ou mais projetos, ou já existir uma pasta por projeto (`docs/spec/<projeto>/`), pergunte uma vez o nome e use `docs/spec/<projeto>/` e `.claude/backlog/<projeto>/<parte>/` daí em diante.
 - **GDD:** ao consolidar um jogo, leia `references/gdd.md` (modelo, tamanho e divisão).
 - Depois de consolidar, ofereça descartar os briefs que viraram spec por inteiro (ver "Descarte").
 

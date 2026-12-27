@@ -9,7 +9,7 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 | [`diff-review`](diff-review/SKILL.md) | Revisão do diff local (inclui arquivos novos ainda não rastreados), em qualquer linguagem, com funil de custo: vários Haiku varrem, Sonnet valida e Opus só entra em risco alto ou dúvida. Confere por script se a evidência existe, mantém um grafo ao vivo dos agentes e não roda testes nem build. Tem regras para Java, Python, JavaScript e GDScript, e `--fix` opcional. Usa scripts em Python 3. |
 | [`dev`](dev/SKILL.md) | Fluxo de desenvolvimento para JavaScript, GDScript (Godot) e Python. Testes primeiro (vermelho primeiro em bugs), lê as tarefas prontas do backlog, propõe atualizar a spec quando uma decisão muda, delega microtasks por modelo (Haiku, Sonnet, Opus) em specs grandes, valida por importância, faz revisão final independente e entrega relatório curto com tabela de critérios. |
 | [`grill-me`](grill-me/SKILL.md) | Interroga, uma pergunta por vez, para discutir uma ideia (jogo, site, programa, texto, livro ou documentação) e registrar em um brief amplo, descartável, em `.claude/brief/`. Parte de uma ideia nova ou de uma base (spec ou brief) e aprofunda assuntos pontuais. |
-| [`spec`](spec/SKILL.md) | Mantém a spec permanente em `docs/spec/<slug>/` (decisões finais, com GDD para jogos) a partir dos briefs, e gera o backlog de tarefas de uma parte em `.claude/backlog/<slug>/<parte>/`. Discussões complexas são resolvidas com a `grill-me`. |
+| [`spec`](spec/SKILL.md) | Mantém a spec permanente em `docs/spec/` (decisões finais, com GDD para jogos) a partir dos briefs, e gera o backlog de tarefas de uma parte em `.claude/backlog/<parte>/`. Discussões complexas são resolvidas com a `grill-me`. |
 | [`sync-notion`](sync-notion/SKILL.md) | Sincroniza arquivos do projeto com páginas do Notion, com base em `.claude/sync-notion.md` (hashes indicam o que mudou). Precisa do conector do Notion. |
 
 ## Ciclo de vida
@@ -17,8 +17,8 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 | Pasta | Conteúdo | Vida |
 |-------|----------|------|
 | `.claude/brief/` | discussão (`grill-me`) | descartável |
-| `docs/spec/<slug>/` e `docs/gdd.md` (jogo, com seções grandes em `docs/gdd/`) | decisões finais (`spec`) | permanente e atualizável |
-| `.claude/backlog/<slug>/<parte>/` | tarefas de uma parte (`spec`), executadas pela `dev` | descartável |
+| `docs/spec/` e `docs/gdd.md` (jogo, com seções grandes em `docs/gdd/`) | decisões finais (`spec`) | permanente e atualizável |
+| `.claude/backlog/<parte>/` | tarefas de uma parte (`spec`), executadas pela `dev` | descartável |
 
 Fluxo: `grill-me` (brief), `spec` (consolida na spec e gera o backlog), `dev` (executa e atualiza a spec quando uma decisão muda).
 
