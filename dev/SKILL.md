@@ -24,7 +24,7 @@ Vale para a conversa toda e é repassado aos agentes. Em qualquer modo, nunca ro
 
 ## 3. Tamanho do trabalho
 
-- **Pequena** (estimativa de até 6 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 4) e as regras de execução (passo 5). No fim, entregar o relatório (passo 6) e sugerir `/code-review` em **sessão nova**, pois revisar na mesma sessão que implementou não é revisão independente.
+- **Pequena** (estimativa de até 6 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 4) e as regras de execução (passo 5). No fim, entregar o relatório (passo 6) e sugerir `/diff-review` em **sessão nova**, pois revisar na mesma sessão que implementou não é revisão independente.
 - **Grande ou ambígua** (mais de 6 arquivos, ou requisitos incertos): ler `references/fluxo-agentes.md` e seguir o fluxo com agentes (planejamento, execução, validação e revisão final). Depois, relatório (passo 6).
 
 ## 4. Testes primeiro

@@ -33,7 +33,7 @@ flowchart TD
     T5 -- sim --> T6[Parar e levar a divergência a mim]
     T6 --> T6B["Após minha decisão: propor atualizar<br/>a seção da spec (e o GDD)<br/>gravar só com aprovação"]
     T6B --> T4
-    T5 -- não --> T7["Sugerir /code-review<br/>em sessão nova"]
+    T5 -- não --> T7["Sugerir /diff-review<br/>em sessão nova"]
     T7 --> L
 
     L["Relatório final curto<br/>tabela de critérios, testes, arquivos,<br/>pendências e comando para validar"] --> M{Veio de uma<br/>tarefa da spec?}
