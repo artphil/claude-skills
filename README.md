@@ -16,7 +16,7 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 | Pasta | Conteúdo | Vida |
 |-------|----------|------|
 | `.claude/brief/` | discussão (`grill-me`) | descartável |
-| `docs/spec/<slug>/` | decisões finais, GDD se for jogo (`spec`) | permanente e atualizável |
+| `docs/spec/<slug>/` e `docs/gdd.md` (jogo, com seções grandes em `docs/gdd/`) | decisões finais (`spec`) | permanente e atualizável |
 | `.claude/backlog/<slug>/<parte>/` | tarefas de uma parte (`spec`), executadas pela `dev` | descartável |
 
 Fluxo: `grill-me` (brief), `spec` (consolida na spec e gera o backlog), `dev` (executa e atualiza a spec quando uma decisão muda).
@@ -70,9 +70,14 @@ claude-skills/
 │       ├── godot.md
 │       └── python.md
 ├── grill-me/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── references/
+│       └── tema.md
 ├── spec/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── references/
+│       ├── gdd.md
+│       └── backlog.md
 └── sync-notion/
     └── SKILL.md
 ```

@@ -7,7 +7,7 @@ Fontes: [`dev/SKILL.md`](../dev/SKILL.md) e [`dev/references/fluxo-agentes.md`](
 ```mermaid
 flowchart TD
     A([Início]) --> B{"Existe backlog em<br/>.claude/backlog/slug/parte?"}
-    B -- sim --> B1["Oferecer tarefas prontas<br/>(pendente e dependências feitas)<br/>ler a seção da spec (Origem)"]
+    B -- sim --> B1["Ler só o índice do backlog<br/>oferecer tarefas prontas<br/>abrir só as escolhidas e a seção da spec (Origem)"]
     B1 --> B2{"Pendência da spec bloqueia<br/>o que quero fazer?"}
     B2 -- sim --> B3[Avisar e sugerir a skill spec]
     B2 -- não --> C
@@ -16,9 +16,9 @@ flowchart TD
     B4 -- não --> B5[Perguntar contexto]
     B4 -- sim --> C
     B5 --> C
-    C["Perguntar modo de execução<br/>automático ou perguntando"] --> D{Tamanho}
+    C["Perguntar modo de execução<br/>(junto com o contexto, se faltar,<br/>em uma única chamada)"] --> D{Tamanho}
 
-    D -- "pequena (até 3 arquivos)" --> T
+    D -- "pequena (até 6 arquivos)" --> T
     D -- "grande ou ambígua" --> AG
 
     AG["Fluxo com agentes<br/>(ver diagrama abaixo)"] --> L

@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Interroga o usuário, uma pergunta por vez, para discutir e estruturar uma ideia (jogo, site, programa, texto, documentação) em um brief amplo, que cobre o máximo de partes sem esgotar nenhuma, salvo em .claude/brief/. O brief é rascunho descartável da discussão; as decisões finais vão para a spec (skill spec). Também continua um brief ou parte de uma base (brief ou spec existente) e aprofunda um assunto pontual em um brief de tema. Use quando o usuário pedir "grill me", trouxer uma ideia crua ou quiser discutir e estruturar uma ideia. Não gera spec nem tarefas: para isso existe a skill spec.
+description: Interroga o usuário, uma pergunta por vez, para discutir e estruturar uma ideia (jogo, site, programa, texto, documentação) em um brief descartável em .claude/brief/. Pode partir de uma base (brief ou spec) e aprofundar um assunto. Use com "grill me", ideia crua ou para estruturar uma ideia. Não gera spec nem tarefas: para isso existe a skill spec.
 ---
 
 # grill-me
@@ -19,10 +19,10 @@ Discute uma ideia por perguntas sequenciais e registra em um **brief**: rascunho
 
 ## Início: ideia nova ou base
 
-Antes de tudo, pergunte (2 opções mais "Outro"): **ideia nova** ou **usar uma base**. Não pergunte se o usuário já disse (ex: "aprofundar o loop central"); vá direto ao caminho certo. Chamada pela `spec` entra direto no modo tema.
+Primeiro confira se existe base, sem abrir arquivos: `ls .claude/brief/*.md docs/spec 2>/dev/null`. **Sem base**, vá direto ao modo completo, sem perguntar. **Com base**, pergunte (2 opções mais "Outro"): **ideia nova** ou **usar uma base**, a menos que o usuário já tenha dito (ex: "aprofundar o loop central"). Chamada pela `spec` entra direto no modo tema.
 
 - **Ideia nova:** modo completo, abaixo.
-- **Usar uma base:** a base é a **spec** em `docs/spec/<slug>/` ou um brief existente em `.claude/brief/` (só a raiz). Liste as opções com o estado (spec: seções e pendências; brief: partes definidas e em aberto), ou aceite um caminho. Depois de escolhida, pergunte o que fazer:
+- **Usar uma base:** a base é a **spec** em `docs/spec/<slug>/` ou um brief existente em `.claude/brief/` (só a raiz). Liste as opções com o estado (spec: seções e pendências; brief: partes definidas e em aberto), ou aceite um caminho. Leia o mínimo: da spec, o `index.md` e a seção pedida; do brief, só o que importa (`grep -n "^Estado: em aberto"` para achar as partes em aberto). Depois de escolhida, pergunte o que fazer:
   - **Completar** (brief): pergunte só as partes `em aberto` e as Perguntas em aberto, atualizando o mesmo brief.
   - **Aprofundar um assunto:** modo tema, a partir de uma seção da base.
   - **Derivar uma ideia nova** (ex: sequência ou variante): crie um brief novo, com outro slug. Se a base é a spec, as decisões dela entram como Decisões tomadas e as partes já decididas como `definida`. Confirme com o usuário o que se mantém e pergunte só o que muda.
@@ -48,7 +48,7 @@ Parte que o usuário não sabe ou quer deixar para depois fica como "em aberto" 
 
 Chamado pela `spec` (uma pergunta complexa de uma parte) ou pelo usuário (uma seção do brief ou da spec). Aprofunde só nesse assunto: decisões, regras, casos, escopo e riscos, o bastante para virar decisão final e tarefas bem definidas. Se for grande, proponha dividi-lo e trate um por vez. Encerre quando não restar dúvida que bloqueie, ou com "chega".
 
-Salve sempre um **brief de tema** em `.claude/brief/<slug>/<tema>.md`. Não edite a spec: ela só muda pela skill `spec`, com aprovação. Se o assunto for um capítulo de livro ou uma seção de texto, use o formato "Estrutura de capítulo".
+Salve sempre um **brief de tema** em `.claude/brief/<slug>/<tema>.md`, no formato de `references/tema.md` (que inclui a "Estrutura de capítulo", para capítulo de livro ou seção de texto). Não edite a spec: ela só muda pela skill `spec`, com aprovação.
 
 - Chamado pela `spec`: devolva o caminho e um resumo curto das decisões e do que continuou em aberto.
 - Chamado pelo usuário: diga o caminho e que, para levar as decisões à spec, use a skill `spec`.
@@ -56,7 +56,7 @@ Salve sempre um **brief de tema** em `.claude/brief/<slug>/<tema>.md`. Não edit
 ## Arquivo
 
 - Em repositório (`git rev-parse --show-toplevel`): `<raiz>/.claude/brief/<slug>.md`; brief de tema em `<raiz>/.claude/brief/<slug>/<tema>.md`. Nomes em kebab-case. Fora de repositório, pergunte onde salvar.
-- Crie ao fim do primeiro bloco e atualize a cada bloco, para uma interrupção não perder nada.
+- Crie o arquivo ao fim do primeiro bloco e atualize ao fim de cada bloco, com uma única edição. **Bloco** é um grupo de 3 a 5 perguntas de um mesmo assunto (ex: o núcleo, ou duas ou três partes relacionadas). Assim uma interrupção não perde tudo, sem uma escrita por resposta.
 - Se já existir: continuar, criar `-2` ou substituir. Nunca sobrescreva em silêncio.
 - Sem commit nem push.
 
@@ -90,41 +90,7 @@ Estado: definida | em aberto
 ## Suposições
 ```
 
-### Brief de tema
-
-```markdown
-# <Tema> (parte de <slug>)
-
-## Decisões
-- <decisão> (motivo)
-## Detalhamento
-## Escopo
-## Riscos e dependências
-## Perguntas em aberto
-```
-
-### Estrutura de capítulo
-
-Para aprofundar um capítulo de livro ou uma seção de texto. As perguntas cobrem o que cada bloco precisa, uma por vez.
-
-```markdown
-# <Capítulo N: título> (parte de <slug>)
-
-## Objetivo do capítulo
-O que muda na história ou no argumento ao fim dele.
-## Resumo
-## Estrutura
-### 1. <cena ou seção>
-Objetivo, quem está presente, o que acontece, como termina.
-### 2. ...
-## Personagens e arcos
-Quem aparece e o que muda para cada um.
-## Ligações
-Com o capítulo anterior (o que herda) e o seguinte (o que deixa em aberto).
-## Decisões
-- <decisão> (motivo)
-## Perguntas em aberto
-```
+Para o brief de tema e a estrutura de capítulo, leia `references/tema.md` (só no modo tema).
 
 ## Resposta final
 

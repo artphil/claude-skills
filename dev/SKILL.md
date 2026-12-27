@@ -1,6 +1,6 @@
 ---
 name: dev
-description: Use para implementar tarefas do backlog, desenvolver uma tarefa ou corrigir um bug em código (JS/React/Vue, GDScript/Godot, Python). Testes primeiro, pergunta contexto se faltar, specs grandes viram microtasks delegadas por modelo e validadas, com relatório curto.
+description: Use para implementar tarefas do backlog, desenvolver uma tarefa ou corrigir um bug em código (JS/React/Vue, GDScript/Godot, Python). Testes primeiro, pergunta contexto se faltar, trabalhos grandes viram microtasks delegadas por modelo e validadas, com relatório curto.
 ---
 
 # Dev
@@ -9,11 +9,11 @@ Desenvolvimento em JavaScript, GDScript (Godot) e Python. Esta skill é autônom
 
 ## 1. Contexto
 
-Verificar se existe backlog em `.claude/backlog/<slug>/<parte>/index.md` (gerado pela skill `spec`) e, se houver, oferecer as tarefas **prontas**: `Status: pendente` e com todas as dependências `feita`. Cada tarefa é um arquivo com escopo e `Pronto quando` (os critérios de aceite), importância e modelo sugerido (`n/a` é ignorado), que alimentam o planejamento. Várias tarefas prontas podem ser feitas juntas. Cada tarefa aponta para a spec (`Origem`, em `docs/spec/`): ler a seção antes de planejar. Decisão em aberto nas Pendências da spec não é tarefa: se bloquear o que quero fazer, avisar e sugerir a skill `spec`. Ao terminar, perguntar se marco a tarefa como `feita`; com todas `feita`, sugerir descartar o backlog daquela parte (só apagar com o meu ok). Sem contexto (projeto, objetivo, spec ou arquivos), perguntar antes de tudo, de forma curta. Com spec, seguir.
+Verificar se existe backlog em `.claude/backlog/<slug>/<parte>/index.md` (gerado pela skill `spec`). **Ler só o índice**: a tabela já tem Status e Depende de. Oferecer as tarefas **prontas** (`pendente`, com todas as dependências `feita`) e abrir **só os arquivos das tarefas escolhidas**. Cada tarefa tem escopo e `Pronto quando` (os critérios de aceite), importância e modelo sugerido (`n/a` é ignorado), que alimentam o planejamento. Várias tarefas prontas podem ser feitas juntas. Cada tarefa aponta para a spec (`Origem`): ler **só a seção indicada**, sem abrir o arquivo inteiro (ex: `awk '/^## Seção/{f=1;next} /^## /{f=0} f' arquivo.md`). Decisão em aberto nas Pendências da spec não é tarefa: se bloquear o que quero fazer, avisar e sugerir a skill `spec`. Ao terminar, perguntar se marco a tarefa como `feita`, atualizando o arquivo da tarefa **e** a linha do índice na mesma mensagem, para não divergirem; com todas `feita`, sugerir descartar o backlog daquela parte (só apagar com o meu ok). Sem contexto (projeto, objetivo, tarefas ou arquivos), perguntar antes de tudo, de forma curta. Com backlog, seguir.
 
 ## 2. Modo de execução
 
-Perguntar uma vez, a menos que eu já tenha dito:
+Perguntar uma vez, a menos que eu já tenha dito. Se também faltar contexto (passo 1), fazer as duas perguntas **em uma única chamada** (AskUserQuestion aceita até 4):
 
 > Testes e demais comandos de desenvolvimento (build, lint, check) rodam em modo **automático** ou **parando para perguntar**?
 
@@ -24,8 +24,8 @@ Vale para a conversa toda e é repassado aos agentes. Em qualquer modo, nunca ro
 
 ## 3. Tamanho do trabalho
 
-- **Pequena** (estimativa de até 3 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 4) e as regras de execução (passo 5). No fim, entregar o relatório (passo 6) e sugerir `/code-review` em **sessão nova**, pois revisar na mesma sessão que implementou não é revisão independente.
-- **Grande ou ambígua** (mais de 3 arquivos, ou requisitos incertos): ler `references/fluxo-agentes.md` e seguir o fluxo com agentes (planejamento, execução, validação e revisão final). Depois, relatório (passo 6).
+- **Pequena** (estimativa de até 6 arquivos alterados): fazer direto, sem agentes, seguindo testes primeiro (passo 4) e as regras de execução (passo 5). No fim, entregar o relatório (passo 6) e sugerir `/code-review` em **sessão nova**, pois revisar na mesma sessão que implementou não é revisão independente.
+- **Grande ou ambígua** (mais de 6 arquivos, ou requisitos incertos): ler `references/fluxo-agentes.md` e seguir o fluxo com agentes (planejamento, execução, validação e revisão final). Depois, relatório (passo 6).
 
 ## 4. Testes primeiro
 

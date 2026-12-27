@@ -8,7 +8,9 @@ O resultado é um **brief**: rascunho descartável da discussão. As decisões f
 flowchart TD
     A([Chamada]) --> M{Quem chamou?}
     M -- "skill spec" --> T1
-    M -- usuário --> I{"Ideia nova ou<br/>usar uma base?<br/>(pula se já dito)"}
+    M -- usuário --> E{"Existe base?<br/>(ls .claude/brief e docs/spec)"}
+    E -- não --> C1
+    E -- sim --> I{"Ideia nova ou<br/>usar uma base?<br/>(pula se já dito)"}
     I -- "ideia nova" --> C1
     I -- "usar uma base" --> B1["Listar specs em docs/spec/<br/>e briefs em .claude/brief/<br/>com o estado, ou receber um caminho"]
     B1 --> B2{O que fazer?}
@@ -28,7 +30,7 @@ flowchart TD
     end
 
     subgraph TEMA [Modo tema: profundo, um assunto só]
-        T1[Receber o assunto] --> T2["Aprofundar: decisões, regras,<br/>casos, escopo, riscos"]
+        T1[Receber o assunto<br/>ler references/tema.md] --> T2["Aprofundar: decisões, regras,<br/>casos, escopo, riscos"]
         T2 --> T3{Assunto grande?}
         T3 -- sim --> T4[Propor dividir<br/>tratar um por vez]
         T4 --> T2
@@ -48,7 +50,7 @@ flowchart TD
         Q2 -- "mudou resposta anterior" --> Q8[Atualizar só o que dependia dela]
     end
 
-    CF["Salvar .claude/brief/slug.md<br/>(criar no 1º bloco, atualizar a cada bloco)"] --> CR["Resposta: caminho, partes definidas e em aberto<br/>'Para consolidar na spec, use a skill spec'"]
+    CF["Salvar .claude/brief/slug.md<br/>(criar no 1º bloco, 1 edição por bloco<br/>de 3 a 5 perguntas)"] --> CR["Resposta: caminho, partes definidas e em aberto<br/>'Para consolidar na spec, use a skill spec'"]
     TF["Salvar brief de tema em<br/>.claude/brief/slug/tema.md<br/>(não edita a spec)"] --> TQ{Quem chamou?}
     TQ -- spec --> TR[Devolver à spec: caminho e resumo]
     TQ -- usuário --> TU["Dizer o caminho<br/>para levar à spec, use a skill spec"]
