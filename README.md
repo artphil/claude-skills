@@ -6,6 +6,7 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 
 | Skill | O que faz |
 |-------|-----------|
+| [`claude-review`](claude-review/SKILL.md) | Revisão do diff local (inclui arquivos novos ainda não rastreados), em qualquer linguagem, com funil de custo: vários Haiku varrem, Sonnet valida e Opus só entra em risco alto ou dúvida. Confere por script se a evidência existe, mantém um grafo ao vivo dos agentes e não roda testes nem build. Tem regras para Java, Python, JavaScript e GDScript, e `--fix` opcional. Usa scripts em Python 3. |
 | [`dev`](dev/SKILL.md) | Fluxo de desenvolvimento para JavaScript, GDScript (Godot) e Python. Testes primeiro (vermelho primeiro em bugs), lê as tarefas prontas do backlog, propõe atualizar a spec quando uma decisão muda, delega microtasks por modelo (Haiku, Sonnet, Opus) em specs grandes, valida por importância, faz revisão final independente e entrega relatório curto com tabela de critérios. |
 | [`grill-me`](grill-me/SKILL.md) | Interroga, uma pergunta por vez, para discutir uma ideia (jogo, site, programa, texto, livro ou documentação) e registrar em um brief amplo, descartável, em `.claude/brief/`. Parte de uma ideia nova ou de uma base (spec ou brief) e aprofunda assuntos pontuais. |
 | [`spec`](spec/SKILL.md) | Mantém a spec permanente em `docs/spec/<slug>/` (decisões finais, com GDD para jogos) a partir dos briefs, e gera o backlog de tarefas de uma parte em `.claude/backlog/<slug>/<parte>/`. Discussões complexas são resolvidas com a `grill-me`. |
@@ -33,7 +34,7 @@ Skills globais (todos os projetos):
 
 ```bash
 git clone https://github.com/artphil/claude-skills.git
-cp -r claude-skills/{dev,grill-me,spec,sync-notion} ~/.claude/skills/
+cp -r claude-skills/{claude-review,dev,grill-me,spec,sync-notion} ~/.claude/skills/
 ```
 
 Skills de um projeto só:
@@ -46,7 +47,7 @@ cp -r claude-skills/dev <projeto>/.claude/skills/
 Dica: para receber atualizações com `git pull`, use um link simbólico em vez de copiar:
 
 ```bash
-for s in dev grill-me spec sync-notion; do ln -s "$(pwd)/claude-skills/$s" ~/.claude/skills/$s; done
+for s in claude-review dev grill-me spec sync-notion; do ln -s "$(pwd)/claude-skills/$s" ~/.claude/skills/$s; done
 ```
 
 Depois é só chamar com `/dev` ou deixar o Claude carregar sozinho pela descrição.
@@ -62,6 +63,12 @@ claude-skills/
 │   ├── grill-me.md
 │   ├── spec.md
 │   └── sync-notion.md
+├── claude-review/
+│   ├── SKILL.md
+│   ├── languages/
+│   ├── references/
+│   ├── scripts/
+│   └── tests/
 ├── dev/
 │   ├── SKILL.md
 │   └── references/
