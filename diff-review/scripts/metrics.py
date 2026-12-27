@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grava métricas da execução em ~/.claude/claude-review-metrics.jsonl e imprime um resumo.
+"""Grava métricas da execução em ~/.claude/diff-review-metrics.jsonl e imprime um resumo.
 Uso: metrics.py <run_dir>
 Requer $RUN/start (epoch) criado no início. Complemente depois, à mão, com plano (%) e tokens.
 """
@@ -27,7 +27,7 @@ rec = {"quando": time.strftime("%Y-%m-%dT%H:%M:%S"), "projeto": st.get("project"
        "agentes_por_modelo": dict(agentes), "funil_por_angulo": {k: dict(v) for k, v in funil.items()},
        "linhas_diff": sum(1 for l in (run / "diff.patch").read_text(errors="replace").splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))),
        "plano_pct": None, "tokens": None, "achados_uteis": None, "falsos_positivos": None}
-log = pathlib.Path.home() / ".claude" / "claude-review-metrics.jsonl"
+log = pathlib.Path.home() / ".claude" / "diff-review-metrics.jsonl"
 log.parent.mkdir(exist_ok=True)
 with log.open("a") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 print(f"duracao={rec['duracao_s']}s agentes={rec['agentes_por_modelo']}")

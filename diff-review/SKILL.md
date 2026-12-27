@@ -1,9 +1,9 @@
 ---
-name: claude-review
-description: Revisão de código do diff local (git), em qualquer linguagem, com orquestrador que distribui o trabalho em funil de custo (muitos haiku varrem, sonnet valida, opus só em risco alto ou dúvida) e mantém um grafo ao vivo de dependências e agentes. Use quando o usuário pedir "/claude-review", revisar o diff ou as alterações locais, revisar antes do commit, ou revisão com vários agentes.
+name: diff-review
+description: Revisão de código do diff local (git), em qualquer linguagem, com orquestrador que distribui o trabalho em funil de custo (muitos haiku varrem, sonnet valida, opus só em risco alto ou dúvida) e mantém um grafo ao vivo de dependências e agentes. Use quando o usuário pedir "/diff-review", revisar o diff ou as alterações locais, revisar antes do commit, ou revisão com vários agentes.
 ---
 
-# claude-review
+# diff-review
 
 Revisa o **diff local** (somente leitura; única exceção: `--fix`, seção 5), em qualquer linguagem. Você é o **orquestrador**: não revisa código. Planeja, dispara agentes, confere saídas, mantém o grafo e escreve o relatório.
 Regras por linguagem ficam em `languages/` (índice em `languages/_index.md`: java, python, javascript/typescript, gdscript). Outras linguagens recebem só os ângulos genéricos.
@@ -24,8 +24,8 @@ Alvo padrão: `HEAD` mais os **arquivos novos ainda não rastreados** (o `mkdiff
 ## 1. Preparar
 O Bash **não preserva variáveis entre chamadas**: anote os valores impressos e, em toda chamada seguinte, comece com `RUN=<literal>; S=<literal>;`.
 ```bash
-RUN=$(mktemp -d -t claude-review-XXXXXX); mkdir -p "$RUN"/{cands,results,batches}; echo "RUN=$RUN"
-S=$(ls -d ~/.claude/skills/claude-review/scripts .claude/skills/claude-review/scripts 2>/dev/null | head -1); echo "S=$S"
+RUN=$(mktemp -d -t diff-review-XXXXXX); mkdir -p "$RUN"/{cands,results,batches}; echo "RUN=$RUN"
+S=$(ls -d ~/.claude/skills/diff-review/scripts .claude/skills/diff-review/scripts 2>/dev/null | head -1); echo "S=$S"
 date +%s > "$RUN/start"
 if [ -n "$S" ]; then python3 "$S/mkdiff.py" "$RUN" <alvo, ou nada para o padrão>; else git diff --no-color --no-ext-diff <alvo> > "$RUN/diff.patch"; fi
 [ -n "$S" ] && python3 "$S/prefilter.py" "$RUN" && python3 "$S/plan.py" "$RUN" plan
@@ -101,6 +101,6 @@ Por que é um problema, em 1 ou 2 frases. Se houver `correcao`, só o trecho que
 5. Rodapé de uma linha: alvo, arquivos, modelos usados, funil (candidatos, descartados, confirmados, vindos de lacunas), saturação, e o caminho do `graph.html` (se houver).
 
 Links de arquivo em Markdown relativo ao projeto. Sem tabelas dentro de listas nem blocos aninhados. Sem "—".
-Ao terminar, rode `python3 "$S/metrics.py" "$RUN"` e acrescente ao rodapé duração, agentes por modelo e funil por ângulo. Ele grava `~/.claude/claude-review-metrics.jsonl` (campos `plano_pct`, `tokens`, `achados_uteis`, `falsos_positivos` ficam `null` para o usuário). Com 5 ou mais execuções, sugira cortar ou endurecer ângulos com 10 ou mais candidatos acumulados e menos de 10% de confirmação.
+Ao terminar, rode `python3 "$S/metrics.py" "$RUN"` e acrescente ao rodapé duração, agentes por modelo e funil por ângulo. Ele grava `~/.claude/diff-review-metrics.jsonl` (campos `plano_pct`, `tokens`, `achados_uteis`, `falsos_positivos` ficam `null` para o usuário). Com 5 ou mais execuções, sugira cortar ou endurecer ângulos com 10 ou mais candidatos acumulados e menos de 10% de confirmação.
 **`--fix`:** aplique por Edit apenas achados `confirmado` com `correcao` não nula, dentro do arquivo e das linhas do próprio achado, e confira que o trecho não executa comandos nem toca outros arquivos. Nunca aplique `incerto`. Sem commit e sem testes; informe os comandos de teste da seção `Comandos de teste` do arquivo de cada linguagem alterada (e do `CLAUDE.md`).
 

@@ -57,7 +57,7 @@ reload_js = "" if finished else (
     "setTimeout(()=>location.reload(),2000);")
 page = f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>claude-review {'(concluído)' if finished else '(rodando)'}</title>
+<title>diff-review {'(concluído)' if finished else '(rodando)'}</title>
 <style>
 :root{{--bg:#f6f7f9;--fg:#1f2328;--card:#fff;--line:#b8bfc8;--pend:#9aa3ad;--run:#d9a400;--ok:#2e9e5b;--bad:#d64545}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#16181c;--fg:#e6e8eb;--card:#22262b;--line:#4a525c}}}}
@@ -80,7 +80,7 @@ h2{{margin:0 0 4px}} .ctx{{font-size:13px;margin-bottom:6px}} .sub{{opacity:.75;
 svg{{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}}
 path{{fill:none;stroke:var(--line);stroke-width:1.2;opacity:.55}} path.act{{stroke:var(--run);stroke-width:2;opacity:1}}
 </style></head><body>
-<h2>claude-review: {'concluído' if finished else 'em andamento'}</h2>
+<h2>diff-review: {'concluído' if finished else 'em andamento'}</h2>
 <div class="ctx">{ctx}</div>
 <div class="sub">{done}/{total} tarefas · {running} rodando agora (limite {st.get('max_parallel','?')} em paralelo){'' if finished else ' · atualiza sozinho a cada 2s'}</div>
 <div class="bar"><i></i></div>

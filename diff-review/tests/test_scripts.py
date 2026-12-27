@@ -1,4 +1,4 @@
-"""Testes dos scripts da skill. Rodar: python3 -m unittest discover -s ~/.claude/skills/claude-review/tests
+"""Testes dos scripts da skill. Rodar: python3 -m unittest discover -s ~/.claude/skills/diff-review/tests
 Usa um repositório git temporário; não toca em nenhum projeto real."""
 import json, pathlib, re, subprocess, sys, tempfile, unittest
 
