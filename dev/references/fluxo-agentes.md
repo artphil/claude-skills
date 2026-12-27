@@ -1,12 +1,12 @@
-# Fluxo com agentes (spec grande ou ambígua)
+# Fluxo com agentes (trabalho grande ou ambíguo)
 
-Ler só quando a spec for grande ou ambígua. As regras de testes primeiro, de execução e gerais do `SKILL.md` valem aqui também.
+Ler só quando o trabalho for grande ou ambíguo. As regras de testes primeiro, de execução e gerais do `SKILL.md` valem aqui também.
 
 ## Planejamento
 
 Agente **Opus** (effort medium; **high** se a spec for muito grande, ambígua ou arquitetural). Ler só o código relevante e devolver um plano **compacto** (tabela ou lista curta, sem prosa) com:
 
-- **Decisões do dono:** lista das decisões que dependem de mim, cada uma com a recomendação do planejador. A execução **só começa depois da minha resposta**. O que virar texto de spec vai para `.claude/dev-pendente.md`, sem editar a spec.
+- **Decisões do dono:** lista das decisões que dependem de mim, cada uma com a recomendação do planejador. A execução **só começa depois da minha resposta**. O que virar texto de spec vai para `.claude/dev-pendente.md`, sem editar a spec; depois da minha resposta, o coordenador propõe a atualização da spec e grava com a minha aprovação.
 - **Microtasks** que:
   - sejam agrupadas quando triviais e relacionadas (ex: renomear + ajustar imports), evitando microtasks minúsculas;
   - tenham: título, arquivos, dependências, critérios de aceite verificáveis, testes a escrever primeiro (ou motivo de não caber), importância (baixa, média, alta) e modelo recomendado.

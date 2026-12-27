@@ -6,9 +6,9 @@ Fontes: [`dev/SKILL.md`](../dev/SKILL.md) e [`dev/references/fluxo-agentes.md`](
 
 ```mermaid
 flowchart TD
-    A([Início]) --> B{"Existe spec em<br/>.claude/spec/slug/index.md?"}
-    B -- sim --> B1["Oferecer tarefas prontas<br/>(pendente e dependências feitas)"]
-    B1 --> B2{"Discussão bloqueia<br/>o que quero fazer?"}
+    A([Início]) --> B{"Existe backlog em<br/>.claude/backlog/slug/parte?"}
+    B -- sim --> B1["Oferecer tarefas prontas<br/>(pendente e dependências feitas)<br/>ler a seção da spec (Origem)"]
+    B1 --> B2{"Pendência da spec bloqueia<br/>o que quero fazer?"}
     B2 -- sim --> B3[Avisar e sugerir a skill spec]
     B2 -- não --> C
     B3 --> C
@@ -31,12 +31,13 @@ flowchart TD
     T3 --> T4[Implementar até passar]
     T4 --> T5{Divergência com<br/>a spec ou código?}
     T5 -- sim --> T6[Parar e levar a divergência a mim]
-    T6 --> T4
+    T6 --> T6B["Após minha decisão: propor atualizar<br/>a seção da spec (e o GDD)<br/>gravar só com aprovação"]
+    T6B --> T4
     T5 -- não --> T7["Sugerir /code-review<br/>em sessão nova"]
     T7 --> L
 
     L["Relatório final curto<br/>tabela de critérios, testes, arquivos,<br/>pendências e comando para validar"] --> M{Veio de uma<br/>tarefa da spec?}
-    M -- sim --> M1[Perguntar se marca como feita]
+    M -- sim --> M1[Perguntar se marca como feita<br/>todas feitas: sugerir descartar o backlog]
     M -- não --> Z
     M1 --> Z([Fim])
 ```
@@ -84,5 +85,5 @@ flowchart TD
 
 - O modo de execução vale para a conversa toda e é repassado aos agentes.
 - Em qualquer modo, nunca rodar deploy, `git commit`, `git push`, `npm install` nem `--fix` automático sem pedido.
-- Escopo fechado: funcionalidade a mais vira spec própria.
+- Escopo fechado: funcionalidade a mais vira decisão na spec e tarefa no backlog.
 - Itens de estilo na revisão não geram ciclo: o executor resolve tudo no fim, sem nova revisão.

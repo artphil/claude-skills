@@ -1,52 +1,88 @@
 ---
 name: spec
-description: Transforma um brief em tarefas executáveis e em discussões para o que ainda não está definido, salvos em .claude/spec/. Cada tarefa bem definida vira um arquivo com escopo e critérios de aceite; o resto fica como discussão no índice e é resolvido sob demanda, com a skill grill-me quando for complexo. Use quando o usuário pedir spec, planejar, quebrar, destrinchar, organizar um projeto em tarefas ou retomar uma spec. Não use para pedido de código pontual ou tarefa já definida.
+description: Mantém a spec permanente do projeto (decisões finais, com GDD quando for jogo) a partir dos briefs de discussão e gera o backlog de tarefas de uma parte. Use quando o usuário pedir spec, consolidar decisões, criar ou atualizar o GDD, planejar, quebrar em tarefas, montar o backlog de uma parte ou retomar. Não use para pedido de código pontual ou tarefa já definida.
 ---
 
 # spec
 
-Transforma um brief em tarefas e discussões. O objetivo é que tudo vire tarefa: o que está bem definido vira um arquivo de tarefa; o que não está fica como discussão no índice até ser resolvido.
+Mantém a spec do projeto e gera backlogs. Três pastas, três ciclos de vida:
 
-## Estrutura
+| Pasta | Conteúdo | Vida |
+|-------|----------|------|
+| `.claude/brief/` | discussão, escrita pela `grill-me` | descartável |
+| `docs/spec/<slug>/` | decisões finais (GDD se for jogo) | permanente e atualizável |
+| `.claude/backlog/<slug>/<parte>/` | tarefas de uma parte | descartável |
 
-```
-.claude/spec/<slug>/index.md        discussões abertas e lista de tarefas
-.claude/spec/<slug>/001-<nome>.md   uma tarefa por arquivo
-```
-
-O brief principal fica em `.claude/brief/<slug>.md`; os briefs de tema, em `.claude/brief/<slug>/`.
+Fluxo: brief, **consolidar** na spec, **backlog** de uma parte, `dev`. As duas operações podem ser encadeadas.
 
 ## Entrada
 
 - **Sempre pergunte qual é a fonte de dados**, uma pergunta (2 a 5 opções, a recomendada primeiro, mais "Outro"), e só siga depois da resposta. Nunca assuma uma fonte, nem quando houver um único brief. Se o usuário já indicou a fonte no pedido (um caminho, ou "só gera"), isso é a resposta: não pergunte de novo.
-- **Opções da pergunta:**
-  - Os `.md` da raiz de `.claude/brief/` (subpastas são briefs de tema e não entram), cada um com o estado (sem spec; spec com N tarefas e M discussões; com partes novas). Com um único brief, ele é a opção recomendada, mas aguarda a confirmação. Com vários, recomende o que tem partes novas ou ainda não tem spec.
-  - Outro documento (GDD, PRD, outline, plano ou qualquer arquivo): o usuário informa o caminho em "Outro".
+- **Opções:**
+  - Os `.md` da raiz de `.claude/brief/` (subpastas são briefs de tema), cada um com o estado (partes definidas e em aberto; se já foi consolidado na spec). Com um único brief, ele é a opção recomendada, mas aguarda confirmação. Com vários, recomende o que tem partes ainda não consolidadas.
+  - A spec existente em `docs/spec/<slug>/`: para atualizar ou gerar um backlog.
+  - Outro documento: o usuário informa o caminho em "Outro".
   - Uma ideia nova: rodar a `grill-me` (modo completo) antes.
-  - Só a mensagem: montar o brief a partir do que o usuário escreveu, sem interrogatório.
-- O documento pode estar em qualquer formato (brief genérico, GDD, PRD, outline, plano). Leia por **conteúdo**: escopo mínimo ou MVP, fora de escopo, prioridades, restrições e riscos viram o que o brief genérico traria; cada seção de parte com `Estado: definida | em aberto` é uma parte. Na Origem das tarefas, use o nome da seção. Se a seção tiver um link `Detalhes:` para um arquivo de aprofundamento, leia o arquivo também e use o caminho dele na Origem.
-- Fonte "ideia nova": rode a `grill-me` (modo completo) pelo Skill tool e use o documento gerado.
-- Fonte "só a mensagem" (ou "só gera"): monte o brief a partir da mensagem e registre as lacunas em Suposições.
-- Se já existir `.claude/spec/<slug>/index.md`, é uma retomada. Pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?", registre a resposta no brief (Decisões tomadas). Depois compare: as Partes e Perguntas em aberto do brief, e os briefs de tema (`.claude/brief/<slug>/`), que não aparecem na Origem de nenhuma tarefa ou discussão, são novos e entram no fluxo. O resto já foi tratado: não duplique.
+  - Só a mensagem: montar um brief mínimo do que o usuário escreveu, sem interrogatório (lacunas em Suposições).
+- Defina a operação pelo pedido ("consolidar", "atualizar o GDD" ou "backlog", "tarefas"). Se não estiver claro, pergunte: consolidar na spec, gerar backlog de uma parte, ou os dois em sequência.
+- Leia o brief por **conteúdo**, em qualquer formato: escopo mínimo, fora de escopo, prioridades, restrições e riscos, e cada seção de parte com `Estado: definida | em aberto`. Se uma seção tiver um link `Detalhes:` para um arquivo de aprofundamento, leia o arquivo também.
 
-## Tarefa ou discussão
+## Consolidar (brief para spec)
 
-Uma parte vira **tarefa** só se tiver: objetivo claro, escopo fechado, "Pronto quando" verificável, nenhuma decisão aberta e tamanho de uma sessão focada. Senão, vira **discussão**.
+Passa as **decisões finais** do brief para a spec. A spec é documento final: sem discussão, sem alternativas descartadas, sem perguntas, em frases afirmativas no presente.
 
-- Partes "definida" do brief geram tarefas. Partes "em aberto" e Perguntas em aberto geram discussões.
-- Fora de escopo nunca vira tarefa. Prioridades definem a ordem.
-- Riscos e dependências viram `Depende de` nas tarefas e `bloqueia` nas discussões.
-- Tarefa grande demais: divida.
+- Só entram partes `definida` e Decisões tomadas. O que está em aberto não entra: vai para `## Pendências` do índice da spec, com o link para o brief.
+- Antes de gravar, mostre o que será escrito (uma linha por arquivo e seção, marcando o que é novo e o que muda uma decisão existente) e **aguarde aprovação**.
+- Atualização: altere só as seções afetadas. Decisão que muda substitui a anterior (o histórico fica no git). Avise o que muda antes de gravar.
+- Estrutura:
 
-## Discussões
+```
+docs/spec/<slug>/index.md   visão, decisões gerais, mapa dos arquivos, pendências, rastreio
+docs/spec/<slug>/gdd.md     só jogo: documento final de design
+docs/spec/<slug>/<area>.md  decisões de implementação por área (ex: arquitetura, dados, ui)
+```
 
-Cada uma no índice, com a pergunta-chave e as tarefas que ela bloqueia (ou "nenhuma"). Depois de gerar o índice, ofereça resolver a que mais bloqueia; o usuário escolhe qual e quando.
+- **Rastreio:** o `index.md` tem uma tabela `Seção | Brief de origem` para saber o que já foi consolidado e o que é novo em um brief. Assim o GDD e as áreas não carregam referências de discussão.
+- **Local:** padrão `docs/spec/<slug>/` (versionada, fora de `.claude/`). Ao criar, pergunte uma vez se mantém ou muda. Fora de repositório, pergunte onde salvar.
+- **Jogo:** proponha criar ou atualizar o `gdd.md` e aguarde a resposta. Outros tipos usam só `index.md` e áreas.
+- Depois de consolidar, ofereça descartar os briefs que viraram spec por inteiro. **Só apague com o ok explícito**, e diga o que será apagado.
 
-- **Simples** (resposta curta): pergunte direto, com 2 a 5 opções, incluindo "Outro" quando couber. A resposta entra no escopo das tarefas resultantes.
-- **Complexa:** rode a `grill-me` em modo tema pelo Skill tool. Ela salva o brief do tema e devolve o caminho e o resumo. Gere as tarefas a partir dele (campo Origem).
-- **Apague a discussão do índice só depois de o resultado estar salvo** (em tarefa ou em brief de tema). Se sobrou algo em aberto, troque pela pergunta restante.
+### GDD
 
-## Arquivo de tarefa
+Documento final e enxuto. Só decisões tomadas; parte sem decisão não aparece (fica em Pendências do índice). Sem `Estado`, sem "em aberto".
+
+```markdown
+# <Nome do jogo>: GDD
+
+## Visão
+Conceito, pilares, público, plataforma.
+
+## Loop central
+## Mecânicas e controles
+## Progressão
+## Economia
+## Conteúdo
+## Interface e fluxo de telas
+## Arte e áudio
+## Tecnologia
+## Monetização
+## Salvamento
+## Escopo
+MVP, fora de escopo, prioridades.
+```
+
+Inclua só as seções com decisão; acrescente outras quando o projeto pedir.
+
+## Backlog (spec para tarefas)
+
+Gera as tarefas de **uma parte** do projeto.
+
+- Pergunte qual parte (as áreas e seções da spec; recomende a de maior prioridade sem backlog).
+- Só gera tarefas de decisões finais da spec. Se a parte tem pergunta em aberto, resolva antes: **simples**, pergunte direto (2 a 5 opções); **complexa**, rode a `grill-me` em modo tema, e depois consolide a resposta na spec (com aprovação). Se o usuário adiar, não gere a tarefa que depende disso; ela segue em Pendências.
+- Uma parte vira **tarefa** só se tiver: objetivo claro, escopo fechado, "Pronto quando" verificável, nenhuma decisão aberta e tamanho de uma sessão focada. Tarefa grande demais: divida. Fora de escopo nunca vira tarefa; prioridades definem a ordem.
+- Salve em `<raiz>/.claude/backlog/<slug>/<parte>/` (fora de repositório, pergunte onde).
+
+### Arquivo de tarefa
 
 ```markdown
 # <Título curto no imperativo>
@@ -55,7 +91,7 @@ Cada uma no índice, com a pergunta-chave e as tarefas que ela bloqueia (ou "nen
 - **Status:** pendente | feita
 - **Importância:** baixa | média | alta
 - **Modelo sugerido:** Haiku | Sonnet | Opus | n/a
-- **Origem:** <brief> > <parte ou pergunta>, ou o caminho do brief de tema
+- **Origem:** docs/spec/<slug>/<arquivo> > <seção>
 - **Depende de:** <números> | nenhuma
 
 ## Escopo
@@ -69,15 +105,12 @@ Pronto quando é verificável sem interpretação. Ex.: "o jogador move o person
 
 Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus para arquitetura ou parte delicada. `n/a` em Escrever. Importância e modelo alimentam o planejamento da skill `dev`.
 
-## Índice
+### Índice do backlog
 
 ```markdown
-# <Nome da ideia>
+# <Parte> (<slug>)
 
-**Brief:** .claude/brief/<slug>.md
-
-## Discussões
-- <pergunta-chave> (origem: <brief> > <parte>; bloqueia: 003, 004)
+**Spec:** docs/spec/<slug>/<arquivo>
 
 ## Tarefas
 | # | Tarefa | Status | Depende de |
@@ -85,12 +118,17 @@ Modelo: Haiku para mecânico e de baixo risco, Sonnet para lógica comum, Opus p
 | 001 | <título> | pendente | nenhuma |
 ```
 
+### Retomada
+
+Se o backlog da parte já existe, pergunte uma vez: "o que mudou ou o que você aprendeu desde a última vez?". Compare a spec com a Origem das tarefas: seções novas ou alteradas sem tarefa geram tarefas novas. Não altere nem apague as existentes; marque `feita` só quando o usuário disser que terminou.
+
+Quando todas as tarefas estiverem `feita`, ofereça descartar a pasta do backlog. Só apague com o ok explícito.
+
 ## Salvar
 
-- Em repositório (`git rev-parse --show-toplevel`): `<raiz>/.claude/spec/<slug>/`. Fora dele, pergunte onde salvar.
-- Numere as tarefas em sequência (001, 002...). Em retomada, só acrescente tarefas novas: não altere nem apague as existentes, e marque `feita` apenas quando o usuário disser que terminou.
+- Numere as tarefas em sequência (001, 002...).
 - Sem commit nem push.
 
 ## Resposta final
 
-Curta: caminho do índice, tarefas criadas e discussões abertas. Não repita o conteúdo no chat.
+Curta: o que foi gravado (arquivos da spec e do backlog), pendências abertas e, se houver, a mais importante para resolver. Não repita o conteúdo no chat.
