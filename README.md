@@ -10,6 +10,7 @@ Minhas skills para o Claude Code. Cada pasta é uma skill, com um `SKILL.md` na 
 | [`dev`](dev/SKILL.md) | Fluxo de desenvolvimento para JavaScript, GDScript (Godot) e Python. Testes primeiro (vermelho primeiro em bugs), lê as tarefas prontas do backlog, propõe atualizar a spec quando uma decisão muda, delega microtasks por modelo (Haiku, Sonnet, Opus) em specs grandes, valida por importância, faz revisão final independente e entrega relatório curto com tabela de critérios. |
 | [`grill-me`](grill-me/SKILL.md) | Interroga, uma pergunta por vez, para discutir uma ideia (jogo, site, programa, texto, livro ou documentação) e registrar em um brief amplo, descartável, em `.claude/brief/`. Parte de uma ideia nova ou de uma base (spec ou brief) e aprofunda assuntos pontuais. |
 | [`spec`](spec/SKILL.md) | Mantém a spec permanente em `docs/spec/` (decisões finais, com GDD para jogos) a partir dos briefs, e gera o backlog de tarefas de uma parte em `.claude/backlog/<parte>/`. Discussões complexas são resolvidas com a `grill-me`. |
+| [`sync-git`](sync-git/SKILL.md) | Sincroniza o repositório com o remoto: panorama primeiro (à frente, atrás, alterações), um único ok e então commit, `pull --ff-only` e push. Nunca força, não resolve conflito sozinho e não roda testes nem builds. |
 | [`sync-notion`](sync-notion/SKILL.md) | Sincroniza arquivos do projeto com páginas do Notion, com base em `.claude/sync-notion.md` (hashes indicam o que mudou). Precisa do conector do Notion. |
 
 ## Ciclo de vida
@@ -24,7 +25,7 @@ Fluxo: `grill-me` (brief), `spec` (consolida na spec e gera o backlog), `dev` (e
 
 ## Fluxogramas
 
-Cada skill tem um fluxograma em [`docs/`](docs): [`dev`](docs/dev.md), [`grill-me`](docs/grill-me.md), [`spec`](docs/spec.md) e [`sync-notion`](docs/sync-notion.md).
+Cada skill tem um fluxograma em [`docs/`](docs): [`dev`](docs/dev.md), [`grill-me`](docs/grill-me.md), [`spec`](docs/spec.md), [`sync-git`](docs/sync-git.md) e [`sync-notion`](docs/sync-notion.md).
 
 ## Instalação
 
@@ -34,7 +35,7 @@ Skills globais (todos os projetos):
 
 ```bash
 git clone https://github.com/artphil/claude-skills.git
-cp -r claude-skills/{diff-review,dev,grill-me,spec,sync-notion} ~/.claude/skills/
+cp -r claude-skills/{diff-review,dev,grill-me,spec,sync-git,sync-notion} ~/.claude/skills/
 ```
 
 Skills de um projeto só:
@@ -47,7 +48,7 @@ cp -r claude-skills/dev <projeto>/.claude/skills/
 Dica: para receber atualizações com `git pull`, use um link simbólico em vez de copiar:
 
 ```bash
-for s in diff-review dev grill-me spec sync-notion; do ln -s "$(pwd)/claude-skills/$s" ~/.claude/skills/$s; done
+for s in diff-review dev grill-me spec sync-git sync-notion; do ln -s "$(pwd)/claude-skills/$s" ~/.claude/skills/$s; done
 ```
 
 Depois é só chamar com `/dev` ou deixar o Claude carregar sozinho pela descrição.
@@ -62,6 +63,7 @@ claude-skills/
 │   ├── dev.md
 │   ├── grill-me.md
 │   ├── spec.md
+│   ├── sync-git.md
 │   └── sync-notion.md
 ├── diff-review/
 │   ├── SKILL.md
@@ -85,6 +87,8 @@ claude-skills/
 │   └── references/
 │       ├── gdd.md
 │       └── backlog.md
+├── sync-git/
+│   └── SKILL.md
 └── sync-notion/
     └── SKILL.md
 ```
